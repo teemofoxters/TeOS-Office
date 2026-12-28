@@ -21,6 +21,34 @@ const APP_TITLES = {
   texcel: 'Texcel — Tecrosoft Office 366'
 };
 
+const APP_IDS = {
+  launcher: 'com.tecrosoft.office366.launcher',
+  terd: 'com.tecrosoft.office366.terd',
+  teropoint: 'com.tecrosoft.office366.teropoint',
+  texcel: 'com.tecrosoft.office366.texcel'
+};
+
+const APP_NAMES = {
+  launcher: 'Tecrosoft Office 366',
+  terd: 'Terd',
+  teropoint: 'TeroPoint',
+  texcel: 'Texcel'
+};
+
+const WIN_TARGETS = {
+  launcher: { dir: 'Tecrosoft Office 366', exe: 'Tecrosoft Office 366.exe' },
+  terd: { dir: 'Terd', exe: 'Terd.exe' },
+  teropoint: { dir: 'TeroPoint', exe: 'TeroPoint.exe' },
+  texcel: { dir: 'Texcel', exe: 'Texcel.exe' }
+};
+
+const LINUX_TARGETS = {
+  launcher: { dir: 'Tecrosoft-Office-366', bin: 'tecrosoft-office-366' },
+  terd: { dir: 'Terd', bin: 'terd' },
+  teropoint: { dir: 'TeroPoint', bin: 'teropoint' },
+  texcel: { dir: 'Texcel', bin: 'texcel' }
+};
+
 function resolveOwnAppId() {
   const cli = process.argv.find((a) => a.startsWith('--app='));
   if (cli) {
@@ -35,6 +63,10 @@ function resolveOwnAppId() {
 }
 
 const OWN_APP_ID = resolveOwnAppId();
+app.setName(APP_NAMES[OWN_APP_ID]);
+if (process.platform === 'win32') {
+  app.setAppUserModelId(APP_IDS[OWN_APP_ID]);
+}
 const windowMeta = new Map(); // webContents.id -> { appId, initPayload }
 let mainWindow = null;
 let lastWrittenStateStr = '';
@@ -174,6 +206,36 @@ function findMacAppBundle(bundleName) {
   return null;
 }
 
+function findWinAppExe(target) {
+  const info = WIN_TARGETS[target];
+  if (!info) return null;
+  const ownDir = path.dirname(process.execPath);
+  const candidates = [
+    path.resolve(ownDir, '..', info.dir, info.exe),
+    path.resolve(ownDir, info.exe),
+    path.resolve(ownDir, '..', info.dir, 'electron.exe')
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return null;
+}
+
+function findLinuxAppBin(target) {
+  const info = LINUX_TARGETS[target];
+  if (!info) return null;
+  const ownDir = path.dirname(process.execPath);
+  const candidates = [
+    path.resolve(ownDir, '..', info.dir, info.bin),
+    path.resolve(ownDir, info.bin),
+    path.join(os.homedir(), '.local', 'opt', 'teos-office', info.dir, info.bin)
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return null;
+}
+
 function launchStandaloneApp(targetAppId, initPayload = {}) {
   const target = APP_BUNDLES[targetAppId] ? targetAppId : 'launcher';
   const payload = { ...initPayload, ts: Date.now() };
@@ -190,14 +252,15 @@ function launchStandaloneApp(targetAppId, initPayload = {}) {
     return { ok: true, mode: 'self' };
   }
 
+  const appArgs = [];
+  if (payload.filePath) appArgs.push(`--open-file=${payload.filePath}`);
+  if (payload.templateId) appArgs.push(`--template=${payload.templateId}`);
+
   // Packaged macOS: spawn the real sibling .app bundle as a completely independent application!
   if (app.isPackaged && process.platform === 'darwin') {
     const bundlePath = findMacAppBundle(APP_BUNDLES[target]);
     if (bundlePath) {
       const openArgs = ['-a', bundlePath];
-      const appArgs = [];
-      if (payload.filePath) appArgs.push(`--open-file=${payload.filePath}`);
-      if (payload.templateId) appArgs.push(`--template=${payload.templateId}`);
       if (appArgs.length) openArgs.push('--args', ...appArgs);
       execFile('open', openArgs, (err) => {
         if (err) console.error('Failed to open standalone app:', bundlePath, err.message);
@@ -206,17 +269,42 @@ function launchStandaloneApp(targetAppId, initPayload = {}) {
     }
   }
 
+  // Packaged Windows: spawn sibling .exe as an independent application
+  if (app.isPackaged && process.platform === 'win32') {
+    const exePath = findWinAppExe(target);
+    if (exePath) {
+      const child = spawn(exePath, appArgs, { detached: true, stdio: 'ignore' });
+      child.unref();
+      return { ok: true, mode: 'standalone-win', exePath };
+    }
+  }
+
+  // Packaged Linux: spawn AppImage child process with --app=<target> or sibling binary
+  if (app.isPackaged && process.platform === 'linux') {
+    const linuxArgs = [...appArgs];
+    if (process.argv.includes('--no-sandbox')) linuxArgs.unshift('--no-sandbox');
+    if (process.env.APPIMAGE && fs.existsSync(process.env.APPIMAGE)) {
+      const child = spawn(process.env.APPIMAGE, [`--app=${target}`, ...linuxArgs], { detached: true, stdio: 'ignore' });
+      child.unref();
+      return { ok: true, mode: 'appimage-process' };
+    }
+    const binPath = findLinuxAppBin(target);
+    if (binPath) {
+      const child = spawn(binPath, linuxArgs, { detached: true, stdio: 'ignore' });
+      child.unref();
+      return { ok: true, mode: 'standalone-linux', binPath };
+    }
+  }
+
   // Dev mode: spawn a separate Electron process with --app=<target>
   if (!app.isPackaged) {
-    const args = [app.getAppPath(), `--app=${target}`];
-    if (payload.filePath) args.push(`--open-file=${payload.filePath}`);
-    if (payload.templateId) args.push(`--template=${payload.templateId}`);
+    const args = [app.getAppPath(), `--app=${target}`, ...appArgs];
     const child = spawn(process.execPath, args, { detached: true, stdio: 'ignore' });
     child.unref();
     return { ok: true, mode: 'dev-process' };
   }
 
-  // Last-resort fallback if sibling .app wasn't found anywhere
+  // Last-resort fallback if sibling app wasn't found anywhere
   openAppWindow(target, initPayload);
   return { ok: true, mode: 'fallback' };
 }
@@ -303,12 +391,15 @@ async function loadDocumentFromPath(filePath) {
 
 function createBaseWindow(opts = {}) {
   const isMac = process.platform === 'darwin';
+  const iconAppId = opts.appId || OWN_APP_ID;
+  const iconPath = path.join(__dirname, '..', 'assets', 'icons', `${iconAppId}.png`);
   const win = new BrowserWindow({
     width: opts.width || 1440,
     height: opts.height || 920,
     minWidth: opts.minWidth || 960,
     minHeight: opts.minHeight || 620,
     title: opts.title || APP_TITLES[OWN_APP_ID],
+    icon: fs.existsSync(iconPath) ? iconPath : undefined,
     backgroundColor: '#1d1a1b',
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     trafficLightPosition: isMac ? { x: 16, y: 17 } : undefined,
@@ -359,7 +450,7 @@ function openLauncherWindow() {
   if (mainWindow && !mainWindow.isDestroyed() && OWN_APP_ID === 'launcher') {
     mainWindow.show(); mainWindow.focus(); return mainWindow;
   }
-  const win = createBaseWindow({ width: 1180, height: 760, minWidth: 880, minHeight: 580, title: APP_TITLES.launcher });
+  const win = createBaseWindow({ appId: 'launcher', width: 1180, height: 760, minWidth: 880, minHeight: 580, title: APP_TITLES.launcher });
   windowMeta.set(win.webContents.id, { appId: 'launcher', initPayload: {} });
   win.loadFile(path.join(__dirname, 'launcher', 'index.html'));
   if (OWN_APP_ID === 'launcher') mainWindow = win;
@@ -368,7 +459,7 @@ function openLauncherWindow() {
 
 function openAppWindow(appId, initPayload = {}) {
   const target = APP_TITLES[appId] ? appId : 'terd';
-  const win = createBaseWindow({ title: APP_TITLES[target] });
+  const win = createBaseWindow({ appId: target, title: APP_TITLES[target] });
   windowMeta.set(win.webContents.id, { appId: target, initPayload });
   win.loadFile(path.join(__dirname, target, 'index.html'));
   if (target === OWN_APP_ID && !mainWindow) mainWindow = win;

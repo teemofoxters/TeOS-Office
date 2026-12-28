@@ -10,6 +10,10 @@
     "start": "electron .",
     "build:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg --arm64",
     "build:suite-mac": "node scripts/build-suite-mac.cjs",
+    "build:suite-all": "node scripts/build-suite-all.cjs",
+    "build:suite-mac-x64": "node scripts/build-suite-all.cjs --only=mac-x64",
+    "build:suite-win": "node scripts/build-suite-all.cjs --only=win-x64",
+    "build:suite-linux": "node scripts/build-suite-all.cjs --only=linux-x64,linux-arm64,linux-appimage",
     "build:linux-arm64": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --linux AppImage --arm64",
     "build:win": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis --x64",
     "test:suite": "node test/verify-suite.cjs"
