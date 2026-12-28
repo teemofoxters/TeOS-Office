@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terd — Tecrosoft Office 366</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="hybrid-light" data-chrome="hybrid" data-view="print">
+  <div id="app" class="app-shell">
+
+    <!-- Unified Top Chrome (Office 2013 QAT + Apple Pages Liquid Glass Pill Bar) -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <div class="traffic-clearance" id="trafficClearance"></div>
+        <button class="pill-icon-btn" id="btnOpenLauncher" title="Project 366 Launcher">⊞</button>
+        <button class="pill-icon-btn" id="btnToggleSidebar" title="Sidebar / Outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <div class="qat-cluster" id="qatCluster">
+          <button class="qat-btn" id="qatSave" title="Save (⌘S)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button class="qat-btn" id="qatUndo" title="Undo (⌘Z)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button class="qat-btn" id="qatRedo" title="Redo (⌘⇧Z)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+        </div>
+        <div class="doc-title-wrap">
+          <input id="docTitleInput" class="doc-title-input" value="Без названия" spellcheck="false" />
+          <span id="unsavedDot" class="unsaved-dot" title="Unsaved"></span>
+        </div>
+      </div>
+
+      <!-- Center Apple Pages Floating Glass Pill Clusters -->
+      <div class="topbar-center" id="pagesPillBar">
+        <div class="pill-group">
+          <button class="pill-btn" id="pillAddPage" title="Add Page Break">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </button>
+          <button class="pill-btn" id="pillInsertList" title="Bulleted List">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="pill-group">
+          <button class="pill-btn" id="pillMedia" title="Insert Image">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+          <button class="pill-btn" id="pillTable" title="Insert Table">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+          </button>
+          <button class="pill-btn" id="pillChart" title="Insert Chart">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          </button>
+          <button class="pill-btn" id="pillTextBox" title="Insert Text Box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16l3-8 3 8M10.2 13h3.6"/></svg>
+          </button>
+          <button class="pill-btn" id="pillShape" title="Insert Shape">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5"/><rect x="10" y="10" width="10" height="10" rx="2"/></svg>
+          </button>
+          <button class="pill-btn" id="pillLink" title="Insert Link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+        </div>
+        <button class="pill-icon-btn" id="pillComment" title="Add Comment">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+
+      <!-- Right Controls: Zoom, Share, Mode, Theme, Inspector Segmented Pill -->
+      <div class="topbar-right">
+        <select id="zoomSelect" class="pill-select" title="Zoom">
+          <option value="50">50%</option>
+          <option value="75">75%</option>
+          <option value="100" selected>100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+        <button class="pill-icon-btn" id="btnShareExport" title="Export / Share">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button class="pill-icon-btn" id="btnCycleChrome" title="Chrome Mode: Hybrid / Pages / 2013">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="8" rx="1"/></svg>
+        </button>
+        <button class="pill-icon-btn" id="btnCycleTheme" title="Theme: Hybrid / Apple Dark / 2013 Blue">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        </button>
+        <!-- Apple Pages Format / Document Segmented Pill -->
+        <div class="inspector-pill-toggle">
+          <button class="inspector-pill-btn active" id="btnInspectorFormat" title="Format (Brush)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+          </button>
+          <button class="inspector-pill-btn" id="btnInspectorDoc" title="Document Setup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Office 2013 ALL-CAPS Ribbon Bar -->
+    <section class="ribbon-wrap" id="ribbonWrap">
+      <nav class="ribbon-tabs">
+        <button class="ribbon-file-btn" id="btnFileTab" data-i18n="file">ФАЙЛ</button>
+        <button class="ribbon-tab active" data-tab="home" data-i18n="tabs.home">ГЛАВНАЯ</button>
+        <button class="ribbon-tab" data-tab="insert" data-i18n="tabs.insert">ВСТАВКА</button>
+        <button class="ribbon-tab" data-tab="design" data-i18n="tabs.design">ДИЗАЙН</button>
+        <button class="ribbon-tab" data-tab="layout" data-i18n="tabs.layout">РАЗМЕТКА СТРАНИЦЫ</button>
+        <button class="ribbon-tab" data-tab="references" data-i18n="tabs.references">ССЫЛКИ</button>
+        <button class="ribbon-tab" data-tab="review" data-i18n="tabs.review">РЕЦЕНЗИРОВАНИЕ</button>
+        <button class="ribbon-tab" data-tab="view" data-i18n="tabs.view">ВИД</button>
+        <div class="ribbon-tabs-spacer"></div>
+        <button class="ribbon-collapse-btn" id="btnCollapseRibbon" title="Collapse Ribbon">⌃</button>
+      </nav>
+
+      <div class="ribbon-body" id="ribbonBody">
+        <!-- HOME TAB -->
+        <div class="ribbon-panel active" data-panel="home">
+          <div class="ribbon-group">
+            <div class="rg-content rg-clipboard">
+              <button class="rb-large" data-cmd="paste"><span class="rb-ico">📋</span><span>Paste</span></button>
+              <div class="rg-col">
+                <button class="rb-mini" data-cmd="cut">✂ Cut</button>
+                <button class="rb-mini" data-cmd="copy">⎘ Copy</button>
+                <button class="rb-mini" id="rbFormatPainter">🖌 Painter</button>
+              </div>
+            </div>
+            <div class="rg-label" data-i18n="groups.clipboard">Буфер обмена</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="rg-content rg-col">
+              <div class="rg-row">
+                <select id="rbFontFamily" class="rb-select" style="width:138px;">
+                  <option value="Helvetica Neue">Helvetica Neue</option>
+                  <option value="Calibri">Calibri</option>
+                  <option value="SF Pro Text">SF Pro Text</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Courier New">Courier New</option>
+                  <option value="Verdana">Verdana</option>
+                </select>
+                <select id="rbFontSize" class="rb-select" style="width:54px;">
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11" selected>11</option>
+                  <option value="12">12</option>
+                  <option value="14">14</option>
+                  <option value="16">16</option>
+                  <option value="18">18</option>
+                  <option value="22">22</option>
+                  <option value="26">26</option>
+                  <option value="32">32</option>
+                  <option value="40">40</option>
+                </select>
+                <button class="rb-sq" id="rbGrowFont" title="Increase Font Size">A<sup>+</sup></button>
+                <button class="rb-sq" id="rbShrinkFont" title="Decrease Font Size">A<sup>−</sup></button>
+                <button class="rb-sq" id="rbChangeCase" title="Change Case">Aa</button>
+                <button class="rb-sq" data-cmd="removeFormat" title="Clear Formatting">⌫</button>
+              </div>
+              <div class="rg-row">
+                <button class="rb-sq" data-cmd="bold" title="Bold (⌘B)"><b>B</b></button>
+                <button class="rb-sq" data-cmd="italic" title="Italic (⌘I)"><i>I</i></button>
+                <button class="rb-sq" data-cmd="underline" title="Underline (⌘U)"><u>U</u></button>
+                <button class="rb-sq" data-cmd="strikeThrough" title="Strikethrough"><s>ab</s></button>
+                <button class="rb-sq" data-cmd="subscript" title="Subscript">x<sub>2</sub></button>
+                <button class="rb-sq" data-cmd="superscript" title="Superscript">x<sup>2</sup></button>
+                <span class="rb-divider-v"></span>
+                <label class="rb-color-btn" title="Highlight Color">🖍<input type="color" id="rbHighlightColor" value="#fef08a"></label>
+                <label class="rb-color-btn" title="Font Color"><b style="border-bottom:3px solid #dc2626;padding:0 2px;">A</b><input type="color" id="rbForeColor" value="#111827"></label>
+              </div>
+            </div>
+            <div class="rg-label" data-i18n="groups.font">Шрифт</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="rg-content rg-col">
+              <div class="rg-row">
+                <button class="rb-sq" data-cmd="insertUnorderedList" title="Bullets">•≡</button>
+                <button class="rb-sq" data-cmd="insertOrderedList" title="Numbering">1≡</button>
+                <button class="rb-sq" data-cmd="outdent" title="Decrease Indent">⇤</button>
+                <button class="rb-sq" data-cmd="indent" title="Increase Indent">⇥</button>
+                <button class="rb-sq" id="rbToggleMarks" title="Show/Hide ¶">¶</button>
+              </div>
+              <div class="rg-row">
+                <button class="rb-sq" data-cmd="justifyLeft" title="Align Left">⯇</button>
+                <button class="rb-sq" data-cmd="justifyCenter" title="Center">≡</button>
+                <button class="rb-sq" data-cmd="justifyRight" title="Align Right">⯈</button>
+                <button class="rb-sq" data-cmd="justifyFull" title="Justify">▤</button>
+                <select id="rbLineHeight" class="rb-select" style="width:58px;" title="Line Spacing">
+                  <option value="1.0">1.0</option>
+                  <option value="1.15">1.15</option>
+                  <option value="1.5" selected>1.5</option>
+                  <option value="2.0">2.0</option>
+                </select>
+              </div>
+            </div>
+            <div class="rg-label" data-i18n="groups.paragraph">Абзац</div>
+          </div>
+
+          <div class="ribbon-group ribbon-group-grow">
+            <div class="rg-content styles-gallery" id="stylesGallery">
+              <button class="style-card active" data-style="p"><span class="sc-prev" style="font-size:13px;">AaBbCc</span><span class="sc-name">Normal</span></button>
+              <button class="style-card" data-style="p-tight"><span class="sc-prev" style="font-size:12px;">AaBbCc</span><span class="sc-name">No Spac…</span></button>
+              <button class="style-card" data-style="h1"><span class="sc-prev" style="font-size:15px;color:#2B579A;font-weight:700;">AaBbCc</span><span class="sc-name">Heading 1</span></button>
+              <button class="style-card" data-style="h2"><span class="sc-prev" style="font-size:13px;color:#2E74B5;font-weight:700;">AaBbCc</span><span class="sc-name">Heading 2</span></button>
+              <button class="style-card" data-style="h3"><span class="sc-prev" style="font-size:12px;color:#1F4D78;font-weight:600;">AaBbCc</span><span class="sc-name">Heading 3</span></button>
+              <button class="style-card" data-style="title"><span class="sc-prev" style="font-size:16px;font-weight:300;">Title</span><span class="sc-name">Title</span></button>
+              <button class="style-card" data-style="blockquote"><span class="sc-prev" style="font-size:12px;font-style:italic;color:#64748b;">“Quote”</span><span class="sc-name">Quote</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.styles">Стили</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="rg-content rg-col">
+              <button class="rb-mini" id="rbFind">🔍 Find</button>
+              <button class="rb-mini" id="rbReplace">⇄ Replace</button>
+              <button class="rb-mini" data-cmd="selectAll">⬚ Select All</button>
+            </div>
+            <div class="rg-label" data-i18n="groups.editing">Редактирование</div>
+          </div>
+        </div>
+
+        <!-- INSERT TAB -->
+        <div class="ribbon-panel" data-panel="insert">
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="insCoverPage"><span class="rb-ico">📰</span><span>Cover</span></button>
+              <button class="rb-large" id="insPageBreak"><span class="rb-ico">⤵</span><span>Page Break</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.pages">Страницы</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="insTableBtn"><span class="rb-ico">⊞</span><span>Table ▾</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.tables">Таблицы</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="insPicture"><span class="rb-ico">🖼</span><span>Picture</span></button>
+              <button class="rb-large" id="insShapesBtn"><span class="rb-ico">⬟</span><span>Shapes ▾</span></button>
+              <button class="rb-large" id="insChart"><span class="rb-ico">📊</span><span>Chart</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.illustrations">Иллюстрации</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="insLink"><span class="rb-ico">🔗</span><span>Link</span></button>
+              <button class="rb-large" id="insBookmark"><span class="rb-ico">🔖</span><span>Bookmark</span></button>
+              <button class="rb-large" id="insComment"><span class="rb-ico">💬</span><span>Comment</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.links">Ссылки</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="insTextBox"><span class="rb-ico">◰</span><span>Text Box</span></button>
+              <button class="rb-large" id="insHeaderToggle"><span class="rb-ico">⊤</span><span>Header</span></button>
+              <button class="rb-large" id="insFooterToggle"><span class="rb-ico">⊥</span><span>Footer</span></button>
+              <button class="rb-large" id="insDate"><span class="rb-ico">📅</span><span>Date</span></button>
+              <button class="rb-large" id="insSymbol"><span class="rb-ico">Ω</span><span>Symbol</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.text">Текст</div>
+          </div>
+        </div>
+
+        <!-- DESIGN TAB -->
+        <div class="ribbon-panel" data-panel="design">
+          <div class="ribbon-group ribbon-group-grow">
+            <div class="rg-content rg-row" id="docThemesRow">
+              <button class="theme-chip active" data-doc-theme="office"><span>Office 2013</span><div class="tc-dots"><i style="background:#2B579A"></i><i style="background:#5B9BD5"></i><i style="background:#ED7D31"></i></div></button>
+              <button class="theme-chip" data-doc-theme="apple"><span>Apple Pages</span><div class="tc-dots"><i style="background:#F97316"></i><i style="background:#1F1C1D"></i><i style="background:#FB923C"></i></div></button>
+              <button class="theme-chip" data-doc-theme="emerald"><span>Facet</span><div class="tc-dots"><i style="background:#558B2F"></i><i style="background:#9CCC65"></i><i style="background:#FBC02D"></i></div></button>
+              <button class="theme-chip" data-doc-theme="mono"><span>Graphite</span><div class="tc-dots"><i style="background:#111827"></i><i style="background:#4B5563"></i><i style="background:#9CA3AF"></i></div></button>
+              <button class="theme-chip" data-doc-theme="violet"><span>Royal</span><div class="tc-dots"><i style="background:#5B21B6"></i><i style="background:#8B5CF6"></i><i style="background:#EC4899"></i></div></button>
+              <button class="theme-chip" data-doc-theme="serif"><span>Editorial</span><div class="tc-dots"><i style="background:#7C2D12"></i><i style="background:#B45309"></i><i style="background:#F5E6D3"></i></div></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.themes">Темы документа</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="desWatermark"><span class="rb-ico">⬔</span><span>Watermark</span></button>
+              <label class="rb-large rb-label-btn"><span class="rb-ico">🎨</span><span>Page Color</span><input type="color" id="desPageColor" value="#ffffff"></label>
+              <button class="rb-large" id="desPageBorder"><span class="rb-ico">▢</span><span>Borders</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.pageBg">Фон страницы</div>
+          </div>
+        </div>
+
+        <!-- PAGE LAYOUT TAB -->
+        <div class="ribbon-panel" data-panel="layout">
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <select id="layMarginsPreset" class="rb-select">
+                <option value="2,2,2,2">Normal (2 cm)</option>
+                <option value="1.27,1.27,1.27,1.27">Narrow (1.27 cm)</option>
+                <option value="2.54,2.54,1.9,1.9">Moderate</option>
+                <option value="2.54,2.54,3.2,3.2">Wide</option>
+              </select>
+              <button class="rb-large" id="layOrientToggle"><span class="rb-ico">⤢</span><span>Orientation</span></button>
+              <select id="layPaperSize" class="rb-select">
+                <option value="A4">A4 (21×29.7)</option>
+                <option value="Letter">Letter (21.6×27.9)</option>
+                <option value="A5">A5 (14.8×21)</option>
+                <option value="Legal">Legal (21.6×35.6)</option>
+              </select>
+              <select id="layColumns" class="rb-select">
+                <option value="1">1 Column</option>
+                <option value="2">2 Columns</option>
+                <option value="3">3 Columns</option>
+              </select>
+            </div>
+            <div class="rg-label" data-i18n="groups.pageSetup">Параметры страницы</div>
+          </div>
+        </div>
+
+        <!-- REFERENCES TAB -->
+        <div class="ribbon-panel" data-panel="references">
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="refInsertToc"><span class="rb-ico">📑</span><span>Table of Contents</span></button>
+              <button class="rb-large" id="refFootnote"><span class="rb-ico">¹</span><span>Footnote</span></button>
+              <button class="rb-large" id="refCitation"><span class="rb-ico">❝</span><span>Citation</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.toc">Оглавление</div>
+          </div>
+        </div>
+
+        <!-- REVIEW TAB -->
+        <div class="ribbon-panel" data-panel="review">
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="revWordCount"><span class="rb-ico">123</span><span>Word Count</span></button>
+              <button class="rb-large" id="revReadAloud"><span class="rb-ico">🔊</span><span>Read Aloud</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.proofing">Правописание</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" id="revAddComment"><span class="rb-ico">💬</span><span>New Comment</span></button>
+              <button class="rb-large" id="revShowComments"><span class="rb-ico">🗨</span><span>Comments Pane</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.comments">Примечания</div>
+          </div>
+        </div>
+
+        <!-- VIEW TAB -->
+        <div class="ribbon-panel" data-panel="view">
+          <div class="ribbon-group">
+            <div class="rg-content rg-row">
+              <button class="rb-large" data-view-mode="print"><span class="rb-ico">🗎</span><span>Print Layout</span></button>
+              <button class="rb-large" data-view-mode="read"><span class="rb-ico">📖</span><span>Read Mode</span></button>
+              <button class="rb-large" data-view-mode="web"><span class="rb-ico">🌐</span><span>Web Layout</span></button>
+            </div>
+            <div class="rg-label" data-i18n="groups.views">Режимы просмотра</div>
+          </div>
+          <div class="ribbon-group">
+            <div class="rg-content rg-col">
+              <label class="rb-check"><input type="checkbox" id="chkRuler" checked> Ruler</label>
+              <label class="rb-check"><input type="checkbox" id="chkSidebar"> Outline Sidebar</label>
+              <label class="rb-check"><input type="checkbox" id="chkInspector" checked> Pages Inspector</label>
+            </div>
+            <div class="rg-label" data-i18n="groups.show">Показать</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Pane Workspace -->
+    <main class="workspace">
+      <!-- Left Outline / Pages / Comments Sidebar -->
+      <aside class="sidebar hidden" id="sidebar">
+        <div class="sidebar-tabs">
+          <button class="sb-tab active" data-sb="headings" data-i18n="sidebar.headings">Заголовки</button>
+          <button class="sb-tab" data-sb="pages" data-i18n="sidebar.pages">Страницы</button>
+          <button class="sb-tab" data-sb="comments" data-i18n="sidebar.comments">Заметки</button>
+        </div>
+        <div class="sidebar-body" id="sidebarHeadings"></div>
+        <div class="sidebar-body hidden" id="sidebarPages"></div>
+        <div class="sidebar-body hidden" id="sidebarComments"></div>
+      </aside>
+
+      <!-- Center Canvas Area -->
+      <section class="canvas-area">
+        <div class="ruler-bar" id="rulerBar">
+          <div class="ruler-track" id="rulerTrack"></div>
+        </div>
+        <div class="canvas-scroll" id="canvasScroll">
+          <div class="page-wrapper" id="pageWrapper">
+            <article class="page-sheet" id="pageSheet" data-border="none">
+              <div class="watermark-layer" id="watermarkLayer"></div>
+              <header class="page-header" id="pageHeader" contenteditable="true" data-placeholder="Header"></header>
+              <div class="editor-body" id="editorBody" contenteditable="true" spellcheck="true"></div>
+              <footer class="page-footer" id="pageFooter" contenteditable="true" data-placeholder="Footer"></footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Apple Pages Inspector -->
+      <aside class="inspector" id="inspector">
+        <!-- FORMAT MODE -->
+        <div class="inspector-mode active" id="inspectorFormat">
+          <div class="insp-title-row">
+            <span data-i18n="inspector.text">Текст</span>
+          </div>
+          <div class="insp-style-hero">
+            <select id="inspParaStyle" class="insp-hero-select">
+              <option value="p">Body</option>
+              <option value="h1">Heading 1</option>
+              <option value="h2">Heading 2</option>
+              <option value="h3">Heading 3</option>
+              <option value="title">Title</option>
+              <option value="blockquote">Quote</option>
+            </select>
+          </div>
+          <div class="insp-seg-tabs">
+            <button class="insp-seg active" data-fmt-tab="style" data-i18n="inspector.style">Стиль</button>
+            <button class="insp-seg" data-fmt-tab="layout" data-i18n="inspector.layout">Макет</button>
+            <button class="insp-seg" data-fmt-tab="more" data-i18n="inspector.more">Ещё</button>
+          </div>
+
+          <!-- STYLE TAB -->
+          <div class="insp-pane active" data-fmt-pane="style">
+            <div class="insp-section-label" data-i18n="inspector.font">Шрифт</div>
+            <select id="inspFontFamily" class="insp-select full">
+              <option value="Helvetica Neue">Helvetica Neue</option>
+              <option value="SF Pro Text">SF Pro Text</option>
+              <option value="Calibri">Calibri</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+            </select>
+            <div class="insp-row gap6">
+              <select id="inspFontWeight" class="insp-select flex1">
+                <option value="400">Regular</option>
+                <option value="500">Medium</option>
+                <option value="600">SemiBold</option>
+                <option value="700">Bold</option>
+              </select>
+              <div class="insp-stepper">
+                <input type="number" id="inspFontSize" value="11" min="6" max="96" step="1">
+                <span>pt</span>
+              </div>
+            </div>
+            <div class="insp-biu-row">
+              <button class="insp-biu-btn" data-cmd="bold"><b>B</b></button>
+              <button class="insp-biu-btn" data-cmd="italic"><i>I</i></button>
+              <button class="insp-biu-btn" data-cmd="underline"><u>U</u></button>
+              <button class="insp-biu-btn" data-cmd="strikeThrough"><s>S</s></button>
+            </div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.charStyles">Стили символов</span>
+              <select id="inspCharStyle" class="insp-select small">
+                <option value="none">None</option>
+                <option value="emphasis">Emphasis</option>
+                <option value="accent">Accent Blue</option>
+                <option value="orange">Pages Orange</option>
+                <option value="code">Monospace</option>
+              </select>
+            </div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.textColor">Цвет текста</span>
+              <label class="insp-color-pill">
+                <span class="swatch-preview" id="inspTextColorSwatch" style="background:#111827;"></span>
+                <span class="color-wheel"></span>
+                <input type="color" id="inspTextColor" value="#111827">
+              </label>
+            </div>
+            <div class="insp-align-row">
+              <button class="insp-align-btn active" data-cmd="justifyLeft" title="Left">
+                <svg width="14" height="14" viewBox="0 0 18 14" fill="currentColor"><rect y="0" width="16" height="1.8" rx="0.9"/><rect y="4" width="11" height="1.8" rx="0.9"/><rect y="8" width="16" height="1.8" rx="0.9"/><rect y="12" width="9" height="1.8" rx="0.9"/></svg>
+              </button>
+              <button class="insp-align-btn" data-cmd="justifyCenter" title="Center">
+                <svg width="14" height="14" viewBox="0 0 18 14" fill="currentColor"><rect x="1" y="0" width="16" height="1.8" rx="0.9"/><rect x="3.5" y="4" width="11" height="1.8" rx="0.9"/><rect x="1" y="8" width="16" height="1.8" rx="0.9"/><rect x="4.5" y="12" width="9" height="1.8" rx="0.9"/></svg>
+              </button>
+              <button class="insp-align-btn" data-cmd="justifyRight" title="Right">
+                <svg width="14" height="14" viewBox="0 0 18 14" fill="currentColor"><rect x="2" y="0" width="16" height="1.8" rx="0.9"/><rect x="7" y="4" width="11" height="1.8" rx="0.9"/><rect x="2" y="8" width="16" height="1.8" rx="0.9"/><rect x="9" y="12" width="9" height="1.8" rx="0.9"/></svg>
+              </button>
+              <button class="insp-align-btn" data-cmd="justifyFull" title="Justify">
+                <svg width="14" height="14" viewBox="0 0 18 14" fill="currentColor"><rect y="0" width="18" height="1.8" rx="0.9"/><rect y="4" width="18" height="1.8" rx="0.9"/><rect y="8" width="18" height="1.8" rx="0.9"/><rect y="12" width="18" height="1.8" rx="0.9"/></svg>
+              </button>
+            </div>
+            <div class="insp-align-row two">
+              <button class="insp-align-btn" data-cmd="outdent" title="Outdent">⇤</button>
+              <button class="insp-align-btn" data-cmd="indent" title="Indent">⇥</button>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.spacing">Интервалы</span>
+              <select id="inspLineSpacing" class="insp-select small">
+                <option value="1.0">1.0 - Single</option>
+                <option value="1.15">1.15</option>
+                <option value="1.5" selected>1.5</option>
+                <option value="2.0">2.0 - Double</option>
+              </select>
+            </div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.bulletsLists">Списки и маркеры</span>
+              <select id="inspListStyle" class="insp-select small">
+                <option value="none">None</option>
+                <option value="ul">Bullet List</option>
+                <option value="ol">Numbered List</option>
+              </select>
+            </div>
+            <div class="insp-divider"></div>
+            <label class="insp-checkbox-row">
+              <input type="checkbox" id="inspDropCap">
+              <span data-i18n="inspector.dropCap">Буквица</span>
+              <span class="dropcap-badge">A</span>
+            </label>
+          </div>
+
+          <!-- LAYOUT TAB -->
+          <div class="insp-pane" data-fmt-pane="layout">
+            <div class="insp-kv">
+              <span data-i18n="inspector.columns">Колонки</span>
+              <div class="insp-stepper small">
+                <input type="number" id="inspColumns" value="1" min="1" max="3" step="1">
+              </div>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.indents">Отступы</span>
+              <div class="insp-stepper small">
+                <input type="number" id="inspIndentCm" value="0" min="0" max="6" step="0.5">
+                <span>cm</span>
+              </div>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.paraBorders">Границы абзаца</div>
+            <div class="insp-row gap6">
+              <select id="inspParaBorderStyle" class="insp-select flex1">
+                <option value="none">None</option>
+                <option value="solid">Solid</option>
+                <option value="dashed">Dashed</option>
+                <option value="double">Double</option>
+              </select>
+              <label class="insp-color-pill mini">
+                <span class="swatch-preview" id="inspParaBorderColorSw" style="background:#cbd5e1;"></span>
+                <input type="color" id="inspParaBorderColor" value="#2B579A">
+              </label>
+              <div class="insp-stepper tiny">
+                <input type="number" id="inspParaBorderWidth" value="1" min="0" max="8" step="1">
+                <span>pt</span>
+              </div>
+            </div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.borderOffset">Смещение границы</span>
+              <div class="insp-stepper small">
+                <input type="number" id="inspParaBorderOffset" value="6" min="0" max="24" step="1">
+                <span>pt</span>
+              </div>
+            </div>
+            <label class="insp-checkbox-row">
+              <input type="checkbox" id="inspParaBorderRound">
+              <span data-i18n="inspector.roundedCorners">Скруглённые углы</span>
+            </label>
+            <div class="insp-divider"></div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.paraBg">Фон абзаца</span>
+              <label class="insp-color-pill">
+                <span class="swatch-preview none-slash" id="inspParaBgSw"></span>
+                <span class="color-wheel"></span>
+                <input type="color" id="inspParaBgColor" value="#fff7ed">
+              </label>
+            </div>
+          </div>
+
+          <!-- MORE TAB -->
+          <div class="insp-pane" data-fmt-pane="more">
+            <div class="insp-section-label" data-i18n="inspector.pagination">Разбиение на страницы</div>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkKeepLines"> <span data-i18n="inspector.keepLines">Не разрывать абзац</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkKeepNext"> <span data-i18n="inspector.keepNext">Не отрывать от следующего</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkNewPage"> <span data-i18n="inspector.newPage">С новой страницы</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkWidow" checked> <span data-i18n="inspector.widowOrphan">Запрет висячих строк</span></label>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.hyphenation">Переносы и лигатуры</div>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkHyphenPara"> <span data-i18n="inspector.hyphenatePara">Перенос слов в абзаце</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="chkLigatures" checked> <span data-i18n="inspector.showLigatures">Показывать лигатуры</span></label>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.nextStyle">Следующий стиль абзаца</div>
+            <select id="inspNextStyle" class="insp-select full">
+              <option value="same">Same</option>
+              <option value="p">Body</option>
+              <option value="h2">Heading 2</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- DOCUMENT MODE -->
+        <div class="inspector-mode" id="inspectorDoc">
+          <div class="insp-seg-tabs top-only">
+            <button class="insp-seg active" data-doc-tab="document" data-i18n="inspector.document">Документ</button>
+            <button class="insp-seg" data-doc-tab="section" data-i18n="inspector.section">Раздел</button>
+            <button class="insp-seg" data-doc-tab="bookmarks" data-i18n="inspector.bookmarks">Закладки</button>
+          </div>
+
+          <!-- DOCUMENT TAB -->
+          <div class="insp-pane active" data-doc-pane="document">
+            <div class="insp-section-label" data-i18n="inspector.printerPaper">Принтер и размер бумаги</div>
+            <select id="inspPaperSize" class="insp-select full">
+              <option value="A4">A4 (21,00 × 29,70 cm)</option>
+              <option value="Letter">US Letter (21,59 × 27,94 cm)</option>
+              <option value="A5">A5 (14,80 × 21,00 cm)</option>
+              <option value="Legal">US Legal (21,59 × 35,56 cm)</option>
+            </select>
+            <div class="insp-section-label" style="margin-top:14px;" data-i18n="inspector.pageOrientation">Ориентация страницы</div>
+            <div class="orient-cards">
+              <button class="orient-card active" data-orient="portrait" title="Portrait">
+                <span class="orient-rect portrait"><i>✓</i></span>
+              </button>
+              <button class="orient-card" data-orient="landscape" title="Landscape">
+                <span class="orient-rect landscape"><i>✓</i></span>
+              </button>
+            </div>
+            <div class="orient-dims" id="orientDimsLabel">21,00 × 29,70 cm</div>
+            <div class="insp-divider"></div>
+            <div class="insp-row gap10">
+              <div class="insp-col">
+                <label class="insp-checkbox-row"><input type="checkbox" id="docShowHeader" checked> <span data-i18n="inspector.header">Колонтитул</span></label>
+                <div class="insp-stepper small"><input type="number" id="docHeaderCm" value="1.25" min="0" max="5" step="0.25"><span>cm</span></div>
+              </div>
+              <div class="insp-col">
+                <label class="insp-checkbox-row"><input type="checkbox" id="docShowFooter" checked> <span data-i18n="inspector.footer">Нижний</span></label>
+                <div class="insp-stepper small"><input type="number" id="docFooterCm" value="1.5" min="0" max="5" step="0.25"><span>cm</span></div>
+              </div>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.docMargins">Поля документа</div>
+            <div class="margins-grid">
+              <div><div class="insp-stepper small"><input type="number" id="mTop" value="2" min="0.5" max="6" step="0.25"><span>cm</span></div><small data-i18n="inspector.top">Сверху</small></div>
+              <div><div class="insp-stepper small"><input type="number" id="mBottom" value="2" min="0.5" max="6" step="0.25"><span>cm</span></div><small data-i18n="inspector.bottom">Снизу</small></div>
+              <div><div class="insp-stepper small"><input type="number" id="mLeft" value="2" min="0.5" max="6" step="0.25"><span>cm</span></div><small data-i18n="inspector.left">Слева</small></div>
+              <div><div class="insp-stepper small"><input type="number" id="mRight" value="2" min="0.5" max="6" step="0.25"><span>cm</span></div><small data-i18n="inspector.right">Справа</small></div>
+            </div>
+            <div class="insp-divider"></div>
+            <label class="insp-checkbox-row"><input type="checkbox" id="docHyphenate"> <span data-i18n="inspector.hyphenateDoc">Переносы в документе</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="docLigatures" checked> <span data-i18n="inspector.showLigatures">Показывать лигатуры</span></label>
+          </div>
+
+          <!-- SECTION TAB -->
+          <div class="insp-pane" data-doc-pane="section">
+            <div class="insp-kv">
+              <span data-i18n="inspector.background">Фон</span>
+              <label class="insp-color-pill">
+                <span class="swatch-preview" id="secBgSw" style="background:#ffffff;"></span>
+                <span class="color-wheel"></span>
+                <input type="color" id="secBgColor" value="#ffffff">
+              </label>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.headersFooters">Колонтитулы</div>
+            <label class="insp-checkbox-row"><input type="checkbox" id="secHideFirst"> <span data-i18n="inspector.hideFirstPage">Скрыть на первой странице</span></label>
+            <label class="insp-checkbox-row"><input type="checkbox" id="secMatchPrev" checked> <span data-i18n="inspector.matchPrev">Как в предыдущем разделе</span></label>
+            <div class="insp-divider"></div>
+            <div class="insp-section-label" data-i18n="inspector.pageNumbering">Нумерация страниц</div>
+            <div class="insp-kv">
+              <span data-i18n="inspector.numberingFormat">Формат</span>
+              <select id="secNumFormat" class="insp-select small">
+                <option value="1">1, 2, 3</option>
+                <option value="i">i, ii, iii</option>
+                <option value="A">A, B, C</option>
+              </select>
+            </div>
+            <div class="insp-divider"></div>
+            <button class="insp-action-btn full" id="btnNewSection" data-i18n="inspector.newSection">Создать новый раздел</button>
+            <p class="insp-hint" data-i18n="inspector.sectionHint">Разделы позволяют задавать отдельные колонтитулы, нумерацию страниц и фон.</p>
+          </div>
+
+          <!-- BOOKMARKS TAB -->
+          <div class="insp-pane" data-doc-pane="bookmarks">
+            <div id="bookmarksList" class="bookmarks-list"></div>
+            <button class="insp-action-btn full" id="btnAddBookmark" data-i18n="inspector.addBookmark">Добавить закладку</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Office 2013 Royal Blue Status Bar -->
+    <footer class="statusbar">
+      <div class="sb-left">
+        <span id="stPage">СТР. 1 ИЗ 1</span>
+        <span class="sb-sep"></span>
+        <span id="stWords">0 СЛОВ</span>
+        <span class="sb-sep"></span>
+        <span id="stChars">0 СИМВ.</span>
+        <span class="sb-sep"></span>
+        <button class="sb-link-btn" id="stLangToggle">РУССКИЙ</button>
+        <span class="sb-sep"></span>
+        <span id="stSaveState">Сохранено</span>
+      </div>
+      <div class="sb-right">
+        <button class="sb-view-btn" data-view-mode="read" title="Read Mode">📖</button>
+        <button class="sb-view-btn active" data-view-mode="print" title="Print Layout">🗎</button>
+        <button class="sb-view-btn" data-view-mode="web" title="Web Layout">🌐</button>
+        <button class="sb-zoom-step" id="zoomMinus">−</button>
+        <input type="range" id="zoomSlider" class="sb-zoom-slider" min="50" max="200" step="5" value="100">
+        <button class="sb-zoom-step" id="zoomPlus">+</button>
+        <span id="zoomLabel" class="sb-zoom-label">100%</span>
+      </div>
+    </footer>
+
+    <!-- Start Screen / Template Chooser (Apple Pages × Office 2013) -->
+    <div class="overlay start-screen" id="startScreen">
+      <div class="start-window">
+        <aside class="start-rail">
+          <div class="start-brand">
+            <div class="start-brand-mark" id="startBrandMark">T</div>
+            <div>
+              <div class="start-brand-name" id="startBrandName">Terd</div>
+              <div class="start-brand-sub" id="startBrandSub">Tecrosoft Office 366</div>
+            </div>
+          </div>
+          <div class="start-cats" id="startCats"></div>
+          <div class="start-rail-footer">
+            <button class="start-open-other" id="startOpenBtn">📂 <span data-i18n="start.openOther">Открыть другие документы</span></button>
+            <select id="startLangSelect" class="start-lang-select">
+              <option value="ru">Русский (RU)</option>
+              <option value="en">English (EN)</option>
+            </select>
+          </div>
+        </aside>
+        <section class="start-main">
+          <div class="start-header-row">
+            <h1 id="startHeading" data-i18n="start.chooseTemplate">Выберите шаблон</h1>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn-secondary" id="startThemeBtn" title="Themes" style="height:34px;padding:0 14px;">🎨</button>
+              <input type="search" id="startSearch" class="start-search" placeholder="Поиск шаблонов…" />
+            </div>
+          </div>
+          <div class="studio-banner" id="studioBanner">
+            <div class="studio-art">
+              <div class="studio-aa">Aa</div>
+              <div class="studio-mini-cards">
+                <span class="mini-doc"></span>
+                <span class="mini-donut"></span>
+              </div>
+            </div>
+            <div class="studio-copy">
+              <div class="studio-kicker" data-i18n="start.studioBadge">Tecrosoft 366 Studio</div>
+              <div class="studio-title" data-i18n="start.studioTitle">Поднимите документы на новый уровень</div>
+              <div class="studio-desc" data-i18n="start.studioDesc">12 готовых шаблонов в гибридном стиле Office 2013 + Apple Pages.</div>
+              <button class="studio-cta" id="startBlankQuick" data-i18n="start.createBlank">Создать пустой документ</button>
+            </div>
+          </div>
+          <div id="startRecentsBlock" class="start-section hidden">
+            <h2 data-i18n="start.recentDocs">Недавние</h2>
+            <div id="startRecentsList" class="recents-grid"></div>
+          </div>
+          <div class="start-section">
+            <h2 id="startCatTitle" data-i18n="start.cats.all">Все шаблоны</h2>
+            <div id="templateGrid" class="template-grid"></div>
+          </div>
+          <div class="start-actions">
+            <button class="btn-secondary" id="startCancelBtn" data-i18n="start.cancel">Отмена</button>
+            <button class="btn-primary-orange" id="startCreateBtn" data-i18n="start.create">Создать</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Office 2013 FILE Backstage Overlay -->
+    <div class="overlay backstage hidden" id="backstage">
+      <div class="bs-window">
+        <aside class="bs-rail">
+          <button class="bs-back-btn" id="bsBackBtn" title="Back">←</button>
+          <button class="bs-item active" data-bs="info" data-i18n="backstage.info">Сведения</button>
+          <button class="bs-item" data-bs="new" data-i18n="backstage.new">Создать</button>
+          <button class="bs-item" data-bs="open" data-i18n="backstage.open">Открыть</button>
+          <div class="bs-sep"></div>
+          <button class="bs-item" id="bsSaveAction" data-i18n="backstage.save">Сохранить</button>
+          <button class="bs-item" id="bsSaveAsAction" data-i18n="backstage.saveAs">Сохранить как</button>
+          <button class="bs-item" id="bsPrintAction" data-i18n="backstage.print">Печать</button>
+          <button class="bs-item" data-bs="export" data-i18n="backstage.export">Экспорт</button>
+          <div class="bs-sep"></div>
+          <button class="bs-item" data-bs="account" data-i18n="backstage.account">Учётная запись</button>
+          <button class="bs-item" data-bs="options" data-i18n="backstage.options">Параметры</button>
+        </aside>
+        <section class="bs-main" id="bsMain"></section>
+      </div>
+    </div>
+
+    <!-- Popovers & Modals -->
+    <div class="popover hidden" id="tablePickerPop">
+      <div class="tp-label" id="tpLabel">Таблица 4 × 3</div>
+      <div class="tp-grid" id="tpGrid"></div>
+    </div>
+
+    <div class="popover hidden" id="shapesPickerPop">
+      <button class="shape-opt" data-shape="rect">▭ Rectangle</button>
+      <button class="shape-opt" data-shape="rounded">▢ Rounded Card</button>
+      <button class="shape-opt" data-shape="callout">💬 Callout Box</button>
+      <button class="shape-opt" data-shape="badge">🏷 Highlight Pill</button>
+      <button class="shape-opt" data-shape="line">── Divider Line</button>
+    </div>
+
+    <!-- TeOS & Project 366 Visual Theme Drawer -->
+    <div class="theme-drawer hidden" id="themeDrawer">
+      <div class="td-header">
+        <span data-i18n="themeDrawer.title">Темы TeOS и Project 366</span>
+        <button class="td-close" id="tdCloseBtn">✕</button>
+      </div>
+      <div class="td-body" id="tdBody"></div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="findModal">
+      <div class="modal-card">
+        <h3 data-i18n="dialogs.findTitle">Найти и заменить</h3>
+        <label><span data-i18n="dialogs.findLabel">Найти</span><input type="text" id="findInput"></label>
+        <label><span data-i18n="dialogs.replaceLabel">Заменить на</span><input type="text" id="replaceInput"></label>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="findNextBtn" data-i18n="dialogs.findNext">Найти далее</button>
+          <button class="btn-secondary" id="replaceOneBtn" data-i18n="dialogs.replace">Заменить</button>
+          <button class="btn-primary-orange" id="replaceAllBtn" data-i18n="dialogs.replaceAll">Заменить всё</button>
+          <button class="btn-ghost" data-close-modal="findModal" data-i18n="dialogs.close">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="chartModal">
+      <div class="modal-card">
+        <h3 data-i18n="dialogs.chartTitle">Вставить диаграмму</h3>
+        <label><span data-i18n="dialogs.chartType">Тип диаграммы</span>
+          <select id="chartTypeInput">
+            <option value="bar">Bar Chart</option>
+            <option value="pie">Donut / Pie Chart</option>
+            <option value="line">Line Chart</option>
+          </select>
+        </label>
+        <label><span data-i18n="dialogs.chartHeading">Заголовок</span><input type="text" id="chartTitleInput" value="Quarterly Growth"></label>
+        <label><span data-i18n="dialogs.chartData">Данные</span>
+          <textarea id="chartDataInput" rows="5">Q1: 42
+Q2: 68
+Q3: 85
+Q4: 112</textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="btn-secondary" data-close-modal="chartModal" data-i18n="dialogs.cancel">Отмена</button>
+          <button class="btn-primary-orange" id="chartInsertBtn" data-i18n="dialogs.insert">Вставить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="promptModal">
+      <div class="modal-card">
+        <h3 id="promptModalTitle">Input</h3>
+        <input type="text" id="promptModalInput">
+        <div class="modal-actions">
+          <button class="btn-secondary" id="promptCancelBtn" data-i18n="dialogs.cancel">Отмена</button>
+          <button class="btn-primary-orange" id="promptOkBtn" data-i18n="dialogs.insert">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/themes.js"></script>
+  <script src="templates.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

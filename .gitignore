@@ -1,5 +1,5 @@
 node_modules/
 dist/
-terd/
+/terd/
 .DS_Store
 *.log
