@@ -1,0 +1,720 @@
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+  --office-blue: #2B579A;
+  --office-blue-dark: #1E3F73;
+  --apple-orange: #F97316;
+  --apple-orange-hover: #FB923C;
+
+  /* Default: Hybrid Light (Office 2013 + Apple Pages) */
+  --bg-app: #e8ecf2;
+  --bg-topbar: #ffffff;
+  --bg-pill: rgba(15, 23, 42, 0.06);
+  --bg-pill-hover: rgba(15, 23, 42, 0.11);
+  --bg-ribbon: #f8fafc;
+  --bg-ribbon-tabs: #ffffff;
+  --bg-inspector: #f2f3f7;
+  --bg-inspector-card: #ffffff;
+  --bg-canvas: #dce2ec;
+  --bg-ruler: #f1f5f9;
+  --bg-status: #2B579A;
+  --fg-status: #ffffff;
+  --fg-main: #111827;
+  --fg-muted: #5b6472;
+  --border-color: rgba(15, 23, 42, 0.11);
+  --accent: #2B579A;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #2B579A;
+  --pill-active-fg: #ffffff;
+  --shadow-page: 0 10px 34px rgba(15, 23, 42, 0.16), 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+body[data-theme="apple-dark"] {
+  --bg-app: #1c1819;
+  --bg-topbar: #252021;
+  --bg-pill: rgba(255, 255, 255, 0.09);
+  --bg-pill-hover: rgba(255, 255, 255, 0.16);
+  --bg-ribbon: #2a2425;
+  --bg-ribbon-tabs: #231e1f;
+  --bg-inspector: #262122;
+  --bg-inspector-card: #383233;
+  --bg-canvas: #181415;
+  --bg-ruler: #2b2526;
+  --bg-status: #1f1b1c;
+  --fg-status: #d6cfd1;
+  --fg-main: #f5f2f2;
+  --fg-muted: #a69d9f;
+  --border-color: rgba(255, 255, 255, 0.11);
+  --accent: #F97316;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #F97316;
+  --pill-active-fg: #ffffff;
+  --shadow-page: 0 14px 44px rgba(0, 0, 0, 0.55);
+}
+
+body[data-theme="office-2013"] {
+  --bg-app: #e6e6e6;
+  --bg-topbar: #2B579A;
+  --bg-pill: rgba(255, 255, 255, 0.14);
+  --bg-pill-hover: rgba(255, 255, 255, 0.24);
+  --bg-ribbon: #ffffff;
+  --bg-ribbon-tabs: #f3f3f3;
+  --bg-inspector: #f6f6f6;
+  --bg-inspector-card: #ffffff;
+  --bg-canvas: #d6d9de;
+  --bg-ruler: #ffffff;
+  --bg-status: #2B579A;
+  --fg-status: #ffffff;
+  --fg-main: #1f2937;
+  --fg-muted: #5a6270;
+  --border-color: #d4d4d4;
+  --accent: #2B579A;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #2B579A;
+  --pill-active-fg: #ffffff;
+}
+
+
+/* =====================================================================
+ * TeOS Theme Picker Drawer (15 TeOS Eras + 3 Project 366 Themes)
+ * ===================================================================== */
+.theme-drawer {
+  position: fixed;
+  top: 56px;
+  right: 14px;
+  width: 392px;
+  max-height: calc(100vh - 96px);
+  z-index: 1500;
+  background: var(--bg-inspector);
+  color: var(--fg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(22px);
+}
+.td-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.td-close {
+  width: 26px; height: 26px; border: none; border-radius: 50%;
+  background: var(--bg-pill); color: var(--fg-main); cursor: pointer; font-weight: 700;
+}
+.td-close:hover { background: #ef4444; color: #fff; }
+.td-body {
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.td-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 6px 2px;
+}
+.td-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.td-card {
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-inspector-card);
+  color: var(--fg-main);
+  border-radius: 11px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.td-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+.td-card.active { border: 2px solid var(--accent); box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.14); }
+.td-swatches {
+  display: flex;
+  height: 16px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(128,128,128,0.22);
+}
+.td-swatches i { flex: 1; display: block; }
+.td-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.td-name { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-badge {
+  font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  background: var(--bg-pill); color: var(--fg-muted); flex-shrink: 0;
+}
+.td-card.active .td-badge { background: var(--accent); color: var(--accent-fg); }
+
+/* =====================================================================
+ * ALL 15 TeOS ERA THEMES (Era-Authentic Surfaces, Borders & Blur Rules)
+ * ===================================================================== */
+
+/* 1. Windows 8.1 Classic (Metro sharp 0px, no blur) */
+body[data-theme="win8-classic"] {
+  --bg-app: #f5f5f5;
+  --bg-topbar: #7a591c;
+  --bg-pill: rgba(255, 255, 255, 0.16);
+  --bg-pill-hover: rgba(255, 255, 255, 0.28);
+  --bg-ribbon: #f4f4f4;
+  --bg-ribbon-tabs: #ffffff;
+  --bg-inspector: #ededed;
+  --bg-inspector-card: #ffffff;
+  --bg-canvas: #e5b84b;
+  --bg-ruler: #f5f5f5;
+  --bg-status: #7a591c;
+  --fg-status: #ffffff;
+  --fg-main: #111111;
+  --fg-muted: #4b5563;
+  --border-color: #c8c8c8;
+  --accent: #E08A00;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #E08A00;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="win8-classic"] .topbar { color: #ffffff; border-bottom: 2px solid #E08A00; }
+body[data-theme="win8-classic"] .canvas-area {
+  background: linear-gradient(135deg, #f7ad00 0%, #ffb900 45%, #e59724 72%, #df5200 100%);
+}
+body[data-theme="win8-classic"] .pill-icon-btn,
+body[data-theme="win8-classic"] .pill-group,
+body[data-theme="win8-classic"] .pill-btn,
+body[data-theme="win8-classic"] .pill-select,
+body[data-theme="win8-classic"] .qat-cluster,
+body[data-theme="win8-classic"] .inspector-pill-toggle,
+body[data-theme="win8-classic"] .inspector-pill-btn,
+body[data-theme="win8-classic"] .insp-seg-tabs,
+body[data-theme="win8-classic"] .insp-seg,
+body[data-theme="win8-classic"] .insp-hero-select,
+body[data-theme="win8-classic"] .insp-select,
+body[data-theme="win8-classic"] .insp-stepper,
+body[data-theme="win8-classic"] .insp-biu-row,
+body[data-theme="win8-classic"] .insp-align-row,
+body[data-theme="win8-classic"] .style-card,
+body[data-theme="win8-classic"] .rb-large,
+body[data-theme="win8-classic"] .rb-sq { border-radius: 0 !important; }
+body[data-theme="win8-classic"] .ribbon-file-btn { background: #E08A00; }
+body[data-theme="win8-classic"] .theme-drawer { backdrop-filter: none; border-radius: 0; }
+
+/* 2. Windows 8.1 Reborn (dark navy, cyan glow, subtle blur) */
+body[data-theme="win8-reborn"] {
+  --bg-app: #081526;
+  --bg-topbar: rgba(9, 25, 48, 0.88);
+  --bg-pill: rgba(56, 189, 248, 0.14);
+  --bg-pill-hover: rgba(56, 189, 248, 0.26);
+  --bg-ribbon: rgba(11, 27, 48, 0.90);
+  --bg-ribbon-tabs: rgba(8, 21, 38, 0.92);
+  --bg-inspector: rgba(11, 27, 48, 0.92);
+  --bg-inspector-card: #163254;
+  --bg-canvas: #071322;
+  --bg-ruler: #0d223d;
+  --bg-status: #0d2644;
+  --fg-status: #e0f2fe;
+  --fg-main: #f0f7ff;
+  --fg-muted: #93c5fd;
+  --border-color: rgba(56, 189, 248, 0.28);
+  --accent: #28A8FF;
+  --accent-fg: #031526;
+  --pill-active-bg: #28A8FF;
+  --pill-active-fg: #031526;
+  --shadow-page: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+body[data-theme="win8-reborn"] .topbar,
+body[data-theme="win8-reborn"] .inspector { backdrop-filter: blur(10px); }
+body[data-theme="win8-reborn"] .canvas-area {
+  background: radial-gradient(circle at 75% 20%, rgba(40, 168, 255, 0.22), transparent 55%), linear-gradient(160deg, #0b1b30, #050e1a);
+}
+body[data-theme="win8-reborn"] .ribbon-file-btn { background: #14447d; }
+
+/* 3. Windows Classic (Win98/2000 3D bevel, #d4d0c8, teal desktop, no blur) */
+body[data-theme="win-classic"] {
+  --bg-app: #d4d0c8;
+  --bg-topbar: linear-gradient(90deg, #0a246a, #a6caf0);
+  --bg-pill: #d4d0c8;
+  --bg-pill-hover: #e4e0d8;
+  --bg-ribbon: #d4d0c8;
+  --bg-ribbon-tabs: #d4d0c8;
+  --bg-inspector: #d4d0c8;
+  --bg-inspector-card: #ece9e2;
+  --bg-canvas: #008080;
+  --bg-ruler: #ece9e2;
+  --bg-status: #d4d0c8;
+  --fg-status: #000000;
+  --fg-main: #000000;
+  --fg-muted: #404040;
+  --border-color: #808080;
+  --accent: #0a246a;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #0a246a;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="win-classic"] .topbar {
+  background: linear-gradient(90deg, #0a246a 0%, #3a6ea5 65%, #a6caf0 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #404040;
+}
+body[data-theme="win-classic"] .topbar button,
+body[data-theme="win-classic"] .topbar select,
+body[data-theme="win-classic"] .insp-action-btn,
+body[data-theme="win-classic"] .insp-biu-btn,
+body[data-theme="win-classic"] .insp-align-btn,
+body[data-theme="win-classic"] .rb-large,
+body[data-theme="win-classic"] .rb-sq {
+  border-radius: 0 !important;
+  color: #000000;
+  background: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+}
+body[data-theme="win-classic"] .topbar .doc-title-input { color: #ffffff; }
+body[data-theme="win-classic"] .pill-group,
+body[data-theme="win-classic"] .qat-cluster,
+body[data-theme="win-classic"] .inspector-pill-toggle,
+body[data-theme="win-classic"] .insp-seg-tabs,
+body[data-theme="win-classic"] .insp-seg,
+body[data-theme="win-classic"] .insp-select,
+body[data-theme="win-classic"] .insp-stepper,
+body[data-theme="win-classic"] .insp-hero-select,
+body[data-theme="win-classic"] .insp-biu-row,
+body[data-theme="win-classic"] .insp-align-row,
+body[data-theme="win-classic"] .theme-drawer { border-radius: 0 !important; backdrop-filter: none; }
+body[data-theme="win-classic"] .ribbon-file-btn { background: #0a246a; }
+body[data-theme="win-classic"] .statusbar {
+  border-top: 2px solid #ffffff;
+  box-shadow: inset 0 1px 0 #808080;
+}
+body[data-theme="win-classic"] .sb-sep { background: #808080; }
+
+/* 4. Windows Aero (Win7 glass blue glossy gradients + blur) */
+body[data-theme="win-aero"] {
+  --bg-app: #cde4f7;
+  --bg-topbar: linear-gradient(180deg, rgba(168,218,255,0.92) 0%, rgba(105,180,242,0.88) 48%, rgba(65,152,226,0.90) 52%, rgba(125,198,250,0.88) 100%);
+  --bg-pill: rgba(255, 255, 255, 0.42);
+  --bg-pill-hover: rgba(255, 255, 255, 0.68);
+  --bg-ribbon: rgba(235, 245, 254, 0.84);
+  --bg-ribbon-tabs: rgba(214, 234, 251, 0.82);
+  --bg-inspector: rgba(228, 241, 252, 0.84);
+  --bg-inspector-card: rgba(255, 255, 255, 0.86);
+  --bg-canvas: #7eb8e6;
+  --bg-ruler: rgba(244, 249, 255, 0.9);
+  --bg-status: linear-gradient(180deg, rgba(40,108,175,0.92), rgba(16,66,118,0.95));
+  --fg-status: #ffffff;
+  --fg-main: #061a2e;
+  --fg-muted: #2d557a;
+  --border-color: rgba(255, 255, 255, 0.72);
+  --accent: #1E88E5;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #1E88E5;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="win-aero"] .topbar {
+  background: var(--bg-topbar);
+  backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 4px 16px rgba(10, 42, 74, 0.22);
+}
+body[data-theme="win-aero"] .ribbon-wrap,
+body[data-theme="win-aero"] .inspector {
+  backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+body[data-theme="win-aero"] .canvas-area {
+  background: radial-gradient(circle at 22% 28%, rgba(255,255,255,0.52), transparent 45%),
+              radial-gradient(circle at 78% 72%, rgba(92,192,255,0.55), transparent 52%),
+              linear-gradient(145deg, #1b5f9e 0%, #3d98dd 55%, #165187 100%);
+}
+body[data-theme="win-aero"] .statusbar { background: var(--bg-status); }
+
+/* 5. Windows Fluent 11 (Mica/Acrylic light blue-gray + rounded) */
+body[data-theme="win-fluent"] {
+  --bg-app: #eef3f9;
+  --bg-topbar: rgba(243, 246, 251, 0.86);
+  --bg-pill: rgba(15, 23, 42, 0.055);
+  --bg-pill-hover: rgba(15, 23, 42, 0.10);
+  --bg-ribbon: rgba(248, 250, 253, 0.88);
+  --bg-ribbon-tabs: rgba(243, 246, 251, 0.82);
+  --bg-inspector: rgba(243, 246, 251, 0.86);
+  --bg-inspector-card: rgba(255, 255, 255, 0.92);
+  --bg-canvas: #dce8f8;
+  --bg-ruler: #f5f8fc;
+  --bg-status: #0067C0;
+  --fg-status: #ffffff;
+  --fg-main: #111827;
+  --fg-muted: #4b5563;
+  --border-color: rgba(15, 23, 42, 0.09);
+  --accent: #0067C0;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #0067C0;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="win-fluent"] .topbar,
+body[data-theme="win-fluent"] .ribbon-wrap,
+body[data-theme="win-fluent"] .inspector { backdrop-filter: blur(26px) saturate(1.3); }
+body[data-theme="win-fluent"] .canvas-area {
+  background: radial-gradient(circle at 50% 42%, rgba(96,165,250,0.42), transparent 52%),
+              radial-gradient(circle at 30% 65%, rgba(56,189,248,0.28), transparent 48%),
+              linear-gradient(160deg, #e7f0fb, #cde0f7);
+}
+body[data-theme="win-fluent"] .ribbon-file-btn { background: #0067C0; }
+
+/* 6. OS X Mavericks (brushed metallic aluminum + Aqua blue) */
+body[data-theme="osx-mavericks"] {
+  --bg-app: #e2e4e8;
+  --bg-topbar: linear-gradient(180deg, #f3f3f3 0%, #d4d4d4 100%);
+  --bg-pill: rgba(255, 255, 255, 0.56);
+  --bg-pill-hover: rgba(255, 255, 255, 0.85);
+  --bg-ribbon: #e8eaed;
+  --bg-ribbon-tabs: linear-gradient(180deg, #e6e6e6, #cfcfcf);
+  --bg-inspector: #e9ebee;
+  --bg-inspector-card: #ffffff;
+  --bg-canvas: #176f81;
+  --bg-ruler: #f0f1f3;
+  --bg-status: #266075;
+  --fg-status: #f0fdfa;
+  --fg-main: #18181b;
+  --fg-muted: #52525b;
+  --border-color: #a6abb3;
+  --accent: #2B7DE9;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #2B7DE9;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="osx-mavericks"] .topbar { background: var(--bg-topbar); box-shadow: inset 0 1px 0 #fff; }
+body[data-theme="osx-mavericks"] .canvas-area {
+  background: linear-gradient(180deg, #0d4759 0%, #176f81 48%, #3ba39a 100%);
+}
+body[data-theme="osx-mavericks"] .ribbon-file-btn { background: #2B7DE9; }
+
+/* 7. OS X Yosemite (frosted translucent light + vibrant purple/blue) */
+body[data-theme="osx-yosemite"] {
+  --bg-app: #f0edf5;
+  --bg-topbar: rgba(246, 244, 250, 0.80);
+  --bg-pill: rgba(0, 0, 0, 0.06);
+  --bg-pill-hover: rgba(0, 0, 0, 0.11);
+  --bg-ribbon: rgba(248, 246, 252, 0.82);
+  --bg-ribbon-tabs: rgba(242, 239, 247, 0.78);
+  --bg-inspector: rgba(246, 244, 250, 0.82);
+  --bg-inspector-card: rgba(255, 255, 255, 0.9);
+  --bg-canvas: #8568a8;
+  --bg-ruler: rgba(248, 246, 252, 0.86);
+  --bg-status: #4a3a66;
+  --fg-status: #f5f3ff;
+  --fg-main: #18181b;
+  --fg-muted: #5b556b;
+  --border-color: rgba(0, 0, 0, 0.12);
+  --accent: #007AFF;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #007AFF;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="osx-yosemite"] .topbar,
+body[data-theme="osx-yosemite"] .ribbon-wrap,
+body[data-theme="osx-yosemite"] .inspector { backdrop-filter: blur(26px) saturate(1.35); }
+body[data-theme="osx-yosemite"] .canvas-area {
+  background: linear-gradient(180deg, #4b386b 0%, #8e6ab0 50%, #e6a89b 100%);
+}
+body[data-theme="osx-yosemite"] .ribbon-file-btn { background: #007AFF; }
+
+/* 8. Mac OS 9 Platinum (horizontal pinstripes, crisp #222 borders, no blur) */
+body[data-theme="macos-9"] {
+  --bg-app: #dddddd;
+  --bg-topbar: repeating-linear-gradient(180deg, #cccccc 0px, #cccccc 1px, #eeeeee 1px, #eeeeee 3px);
+  --bg-pill: #d4d4d4;
+  --bg-pill-hover: #c6c6c6;
+  --bg-ribbon: #dddddd;
+  --bg-ribbon-tabs: #d5d5d5;
+  --bg-inspector: #dddddd;
+  --bg-inspector-card: #ededed;
+  --bg-canvas: #8c92ac;
+  --bg-ruler: #e5e5e5;
+  --bg-status: #dddddd;
+  --fg-status: #000000;
+  --fg-main: #000000;
+  --fg-muted: #333333;
+  --border-color: #222222;
+  --accent: #666699;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #666699;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="macos-9"] .topbar {
+  background: var(--bg-topbar);
+  border-bottom: 1.5px solid #222222;
+}
+body[data-theme="macos-9"] .canvas-area {
+  background: repeating-linear-gradient(45deg, #646b83 0px, #646b83 4px, #777f99 4px, #777f99 8px);
+}
+body[data-theme="macos-9"] .pill-icon-btn,
+body[data-theme="macos-9"] .pill-group,
+body[data-theme="macos-9"] .pill-select,
+body[data-theme="macos-9"] .qat-cluster,
+body[data-theme="macos-9"] .inspector-pill-toggle,
+body[data-theme="macos-9"] .insp-seg-tabs,
+body[data-theme="macos-9"] .insp-hero-select,
+body[data-theme="macos-9"] .theme-drawer { border-radius: 3px !important; backdrop-filter: none; }
+body[data-theme="macos-9"] .ribbon-file-btn { background: #666699; }
+body[data-theme="macos-9"] .statusbar { border-top: 1.5px solid #222222; }
+body[data-theme="macos-9"] .sb-sep { background: #555555; }
+
+/* 9. SerenityOS (3D classic bevel + burgundy titlebar + teal canvas, no blur) */
+body[data-theme="serenity-os"] {
+  --bg-app: #d4d0c8;
+  --bg-topbar: linear-gradient(90deg, #7a283b, #a83b54);
+  --bg-pill: #d4d0c8;
+  --bg-pill-hover: #e2ded6;
+  --bg-ribbon: #d4d0c8;
+  --bg-ribbon-tabs: #d4d0c8;
+  --bg-inspector: #d4d0c8;
+  --bg-inspector-card: #e7e3db;
+  --bg-canvas: #3b6e6c;
+  --bg-ruler: #e2ded6;
+  --bg-status: #d4d0c8;
+  --fg-status: #111111;
+  --fg-main: #111111;
+  --fg-muted: #4b4741;
+  --border-color: #7c7870;
+  --accent: #7A283B;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #7A283B;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="serenity-os"] .topbar {
+  background: var(--bg-topbar);
+  color: #ffffff;
+  border-bottom: 2px solid #4d1925;
+}
+body[data-theme="serenity-os"] .topbar .doc-title-input { color: #ffffff; }
+body[data-theme="serenity-os"] .topbar button,
+body[data-theme="serenity-os"] .topbar select {
+  border-radius: 0 !important; color: #111111; background: #d4d0c8;
+  border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+}
+body[data-theme="serenity-os"] .canvas-area {
+  background: radial-gradient(rgba(0,0,0,0.16) 1px, transparent 1px) 0 0 / 8px 8px, #3b6e6c;
+}
+body[data-theme="serenity-os"] .pill-group,
+body[data-theme="serenity-os"] .qat-cluster,
+body[data-theme="serenity-os"] .inspector-pill-toggle,
+body[data-theme="serenity-os"] .insp-seg-tabs,
+body[data-theme="serenity-os"] .insp-seg,
+body[data-theme="serenity-os"] .insp-select,
+body[data-theme="serenity-os"] .insp-stepper,
+body[data-theme="serenity-os"] .insp-hero-select,
+body[data-theme="serenity-os"] .theme-drawer { border-radius: 0 !important; backdrop-filter: none; }
+body[data-theme="serenity-os"] .ribbon-file-btn { background: #7A283B; }
+body[data-theme="serenity-os"] .statusbar { border-top: 2px solid #ffffff; }
+
+/* 10. iOS 7 (airy frosted glass + #007AFF + pastel bokeh) */
+body[data-theme="ios-7"] {
+  --bg-app: #eff6ff;
+  --bg-topbar: rgba(247, 250, 255, 0.74);
+  --bg-pill: rgba(0, 122, 255, 0.08);
+  --bg-pill-hover: rgba(0, 122, 255, 0.16);
+  --bg-ribbon: rgba(247, 250, 255, 0.78);
+  --bg-ribbon-tabs: rgba(255, 255, 255, 0.76);
+  --bg-inspector: rgba(246, 250, 255, 0.80);
+  --bg-inspector-card: rgba(255, 255, 255, 0.88);
+  --bg-canvas: #cde7fa;
+  --bg-ruler: rgba(248, 251, 255, 0.85);
+  --bg-status: rgba(0, 122, 255, 0.92);
+  --fg-status: #ffffff;
+  --fg-main: #0f172a;
+  --fg-muted: #475569;
+  --border-color: rgba(0, 122, 255, 0.22);
+  --accent: #007AFF;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #007AFF;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="ios-7"] .topbar,
+body[data-theme="ios-7"] .ribbon-wrap,
+body[data-theme="ios-7"] .inspector { backdrop-filter: blur(26px) saturate(1.4); }
+body[data-theme="ios-7"] .canvas-area {
+  background: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.68), transparent 36%),
+              radial-gradient(circle at 80% 70%, rgba(217,155,243,0.48), transparent 44%),
+              radial-gradient(circle at 60% 20%, rgba(98,181,221,0.52), transparent 42%),
+              linear-gradient(155deg, #dff2ff, #efe1ff);
+}
+body[data-theme="ios-7"] .ribbon-file-btn { background: #007AFF; }
+
+/* 11. iOS 26 Light (Liquid Glass pills + luminous white rims) */
+body[data-theme="ios-26"] {
+  --bg-app: #e7f3fb;
+  --bg-topbar: rgba(238, 248, 255, 0.62);
+  --bg-pill: rgba(255, 255, 255, 0.52);
+  --bg-pill-hover: rgba(255, 255, 255, 0.78);
+  --bg-ribbon: rgba(242, 250, 255, 0.62);
+  --bg-ribbon-tabs: rgba(236, 247, 255, 0.56);
+  --bg-inspector: rgba(240, 249, 255, 0.64);
+  --bg-inspector-card: rgba(255, 255, 255, 0.76);
+  --bg-canvas: #72b9e8;
+  --bg-ruler: rgba(244, 250, 255, 0.72);
+  --bg-status: rgba(10, 132, 255, 0.88);
+  --fg-status: #ffffff;
+  --fg-main: #0c1b2e;
+  --fg-muted: #3b5875;
+  --border-color: rgba(255, 255, 255, 0.78);
+  --accent: #0A84FF;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #0A84FF;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="ios-26"] .topbar,
+body[data-theme="ios-26"] .ribbon-wrap,
+body[data-theme="ios-26"] .inspector {
+  backdrop-filter: blur(28px) saturate(1.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+body[data-theme="ios-26"] .canvas-area {
+  background: radial-gradient(circle at 32% 52%, rgba(88,225,200,0.68), transparent 46%),
+              radial-gradient(circle at 76% 58%, rgba(17,83,214,0.62), transparent 52%),
+              linear-gradient(135deg, #edf7fb 0%, #c3ebf0 45%, #2c84d6 100%);
+}
+body[data-theme="ios-26"] .ribbon-file-btn { background: #0A84FF; }
+
+/* 12. iOS 26 Max (deep caustic prism glass + intense blur & specular rims) */
+body[data-theme="ios-26-max"] {
+  --bg-app: #071936;
+  --bg-topbar: rgba(12, 26, 52, 0.48);
+  --bg-pill: rgba(255, 255, 255, 0.14);
+  --bg-pill-hover: rgba(255, 255, 255, 0.24);
+  --bg-ribbon: rgba(14, 30, 58, 0.50);
+  --bg-ribbon-tabs: rgba(10, 22, 44, 0.44);
+  --bg-inspector: rgba(14, 28, 56, 0.52);
+  --bg-inspector-card: rgba(255, 255, 255, 0.12);
+  --bg-canvas: #051329;
+  --bg-ruler: rgba(14, 28, 56, 0.56);
+  --bg-status: rgba(8, 22, 48, 0.74);
+  --fg-status: #e0f2fe;
+  --fg-main: #f0f9ff;
+  --fg-muted: #93c5fd;
+  --border-color: rgba(255, 255, 255, 0.30);
+  --accent: #38BDF8;
+  --accent-fg: #041424;
+  --pill-active-bg: #38BDF8;
+  --pill-active-fg: #041424;
+  --shadow-page: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.28);
+}
+body[data-theme="ios-26-max"] .topbar,
+body[data-theme="ios-26-max"] .ribbon-wrap,
+body[data-theme="ios-26-max"] .inspector,
+body[data-theme="ios-26-max"] .statusbar,
+body[data-theme="ios-26-max"] .theme-drawer {
+  backdrop-filter: blur(34px) saturate(1.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(56, 189, 248, 0.18);
+}
+body[data-theme="ios-26-max"] .canvas-area {
+  background: radial-gradient(circle at 22% 28%, rgba(95,242,255,0.58), transparent 44%),
+              radial-gradient(circle at 78% 26%, rgba(185,131,255,0.56), transparent 46%),
+              radial-gradient(circle at 62% 84%, rgba(255,143,177,0.42), transparent 46%),
+              radial-gradient(circle at 28% 86%, rgba(78,245,197,0.46), transparent 44%),
+              linear-gradient(135deg, #051329 0%, #0c2f66 48%, #1d5fa8 82%, #06142e 100%);
+}
+body[data-theme="ios-26-max"] .ribbon-file-btn {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+
+/* 13. TeOS Light (bright porcelain + signature TeOS #FF7900 orange) */
+body[data-theme="light"] {
+  --bg-app: #f4f7fc;
+  --bg-topbar: rgba(255, 255, 255, 0.88);
+  --bg-pill: rgba(15, 23, 42, 0.055);
+  --bg-pill-hover: rgba(255, 121, 0, 0.14);
+  --bg-ribbon: #ffffff;
+  --bg-ribbon-tabs: #f4f7fc;
+  --bg-inspector: #f8fafd;
+  --bg-inspector-card: #ffffff;
+  --bg-canvas: #e1eaf6;
+  --bg-ruler: #f8fafc;
+  --bg-status: #FF7900;
+  --fg-status: #ffffff;
+  --fg-main: #0f172a;
+  --fg-muted: #475569;
+  --border-color: rgba(15, 23, 42, 0.09);
+  --accent: #FF7900;
+  --accent-fg: #ffffff;
+  --pill-active-bg: #FF7900;
+  --pill-active-fg: #ffffff;
+}
+body[data-theme="light"] .topbar,
+body[data-theme="light"] .inspector { backdrop-filter: blur(20px); }
+body[data-theme="light"] .ribbon-file-btn { background: #FF7900; }
+
+/* 14. Material Design 3 (Expressive Material You plum palette + pill UI) */
+body[data-theme="md3"] {
+  --bg-app: #16121f;
+  --bg-topbar: #211b2e;
+  --bg-pill: #2f2642;
+  --bg-pill-hover: #3e3357;
+  --bg-ribbon: #1d1729;
+  --bg-ribbon-tabs: #241d33;
+  --bg-inspector: #211b2e;
+  --bg-inspector-card: #2c243d;
+  --bg-canvas: #140f1c;
+  --bg-ruler: #241d33;
+  --bg-status: #4a3975;
+  --fg-status: #f3e8ff;
+  --fg-main: #f3ecff;
+  --fg-muted: #c2b2e0;
+  --border-color: rgba(208, 188, 255, 0.18);
+  --accent: #D0BCFF;
+  --accent-fg: #21005D;
+  --pill-active-bg: #D0BCFF;
+  --pill-active-fg: #21005D;
+}
+body[data-theme="md3"] .canvas-area {
+  background: radial-gradient(circle at 80% 18%, rgba(124,92,191,0.34), transparent 46%),
+              radial-gradient(circle at 18% 82%, rgba(103,80,164,0.32), transparent 50%),
+              #140f1c;
+}
+body[data-theme="md3"] .ribbon-file-btn { background: #6750A4; color: #ffffff; border-radius: 999px; margin: 2px 6px; }
+body[data-theme="md3"] .insp-hero-select { background: #3b2f52; color: #f3ecff; border-radius: 16px; }
+
+/* 15. TeOS Legacy (linOS 1.0 · One System. Every Era) */
+body[data-theme="teos-legacy"] {
+  --bg-app: #061221;
+  --bg-topbar: #08182b;
+  --bg-pill: rgba(0, 168, 232, 0.16);
+  --bg-pill-hover: rgba(0, 168, 232, 0.30);
+  --bg-ribbon: #091b30;
+  --bg-ribbon-tabs: #061221;
+  --bg-inspector: #08182b;
+  --bg-inspector-card: #102947;
+  --bg-canvas: #081424;
+  --bg-ruler: #0c1e36;
+  --bg-status: #00A8E8;
+  --fg-status: #031524;
+  --fg-main: #e6f4ff;
+  --fg-muted: #7cc6fe;
+  --border-color: rgba(0, 168, 232, 0.42);
+  --accent: #00A8E8;
+  --accent-fg: #031524;
+  --pill-active-bg: #00A8E8;
+  --pill-active-fg: #031524;
+}
+body[data-theme="teos-legacy"] .canvas-area {
+  background: linear-gradient(rgba(0,168,232,0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+              linear-gradient(90deg, rgba(0,168,232,0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+              linear-gradient(135deg, #081424 0%, #0f2b4c 65%, #184e77 100%);
+}
+body[data-theme="teos-legacy"] .ribbon-file-btn { background: #00A8E8; color: #031524; }
+body[data-theme="teos-legacy"] .pill-icon-btn,
+body[data-theme="teos-legacy"] .pill-group,
+body[data-theme="teos-legacy"] .insp-hero-select,
+body[data-theme="teos-legacy"] .theme-drawer { border-radius: 3px !important; backdrop-filter: none; }
+

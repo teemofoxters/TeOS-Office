@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeroPoint — Tecrosoft Office 366</title>
+  <link rel="stylesheet" href="../shared/themes.css">
+  <link rel="stylesheet" href="teropoint.css">
+</head>
+<body data-theme="hybrid-light" data-chrome="hybrid">
+  <div class="tp-shell">
+    <!-- Top Chrome -->
+    <header class="tp-topbar">
+      <div class="tp-tl">
+        <div class="tp-traffic"></div>
+        <button class="tp-pill-icon" id="btnLauncher" title="Project 366 Launcher">⊞</button>
+        <div class="tp-qat">
+          <button class="tp-qat-btn" id="btnSave" title="Save (⌘S)">💾</button>
+          <button class="tp-qat-btn" id="btnUndo" title="Undo">↩</button>
+          <button class="tp-qat-btn" id="btnRedo" title="Redo">↪</button>
+        </div>
+        <input id="deckTitle" class="tp-title-input" value="Презентация" spellcheck="false" />
+        <span id="dirtyDot" class="tp-dirty"></span>
+      </div>
+
+      <!-- Keynote Center Glass Pill Bar -->
+      <div class="tp-tc">
+        <button class="tp-play-btn" id="btnPlayShow">▶ <span>Play</span></button>
+        <div class="tp-pill-cluster">
+          <button class="tp-pill-btn" id="pillAddSlide" title="New Slide">+ Slide</button>
+          <button class="tp-pill-btn" id="pillAddText" title="Text Box">T</button>
+          <button class="tp-pill-btn" id="pillAddRect" title="Shape">▢</button>
+          <button class="tp-pill-btn" id="pillAddCircle" title="Circle">○</button>
+          <button class="tp-pill-btn" id="pillAddImage" title="Image">🖼</button>
+        </div>
+      </div>
+
+      <div class="tp-tr">
+        <button class="tp-pill-icon" id="btnThemes" title="18 TeOS Themes">🎨</button>
+        <div class="tp-seg-toggle">
+          <button class="tp-seg-btn active" data-insp="format">Format</button>
+          <button class="tp-seg-btn" data-insp="animate">Animate</button>
+          <button class="tp-seg-btn" data-insp="doc">Slide</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PowerPoint 2013 Grouped Ribbon -->
+    <section class="tp-ribbon">
+      <nav class="tp-tabs">
+        <button class="tp-file-btn" id="btnFile">ФАЙЛ</button>
+        <button class="tp-tab active" data-tab="home">ГЛАВНАЯ</button>
+        <button class="tp-tab" data-tab="insert">ВСТАВКА</button>
+        <button class="tp-tab" data-tab="design">ДИЗАЙН</button>
+        <button class="tp-tab" data-tab="transitions">ПЕРЕХОДЫ</button>
+        <button class="tp-tab" data-tab="show">ПОКАЗ СЛАЙДОВ</button>
+      </nav>
+      <div class="tp-ribbon-body">
+        <div class="tp-rpanel active" data-panel="home">
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-rb" id="rbAddSlide"><span>➕</span><small>Слайд</small></button>
+              <button class="tp-rb" id="rbDupSlide"><span>⧉</span><small>Дублир.</small></button>
+              <button class="tp-rb" id="rbDelSlide"><span>🗑</span><small>Удалить</small></button>
+            </div>
+            <div class="tp-rg-lbl">Слайды</div>
+          </div>
+          <div class="tp-rg">
+            <div class="tp-rg-col">
+              <div class="tp-rg-mini">
+                <select id="rbFont" class="tp-rselect">
+                  <option value="-apple-system, Helvetica Neue, sans-serif">Helvetica Neue</option>
+                  <option value="Calibri, Arial, sans-serif">Calibri</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="Menlo, monospace">Monospace</option>
+                </select>
+                <input type="number" id="rbSize" class="tp-rnum" value="28" min="10" max="120">
+              </div>
+              <div class="tp-rg-mini">
+                <button class="tp-sq" id="rbBold"><b>B</b></button>
+                <button class="tp-sq" id="rbAlignL">⯇</button>
+                <button class="tp-sq" id="rbAlignC">≡</button>
+                <button class="tp-sq" id="rbAlignR">⯈</button>
+                <input type="color" id="rbTextColor" class="tp-rcolor" value="#ffffff" title="Text color">
+              </div>
+            </div>
+            <div class="tp-rg-lbl">Шрифт</div>
+          </div>
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-rb" id="rbBringFront"><span>⤒</span><small>Вперёд</small></button>
+              <button class="tp-rb" id="rbSendBack"><span>⤓</span><small>Назад</small></button>
+              <button class="tp-rb" id="rbDelEl"><span>✕</span><small>Убрать</small></button>
+            </div>
+            <div class="tp-rg-lbl">Порядок</div>
+          </div>
+        </div>
+
+        <div class="tp-rpanel" data-panel="insert">
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-rb" id="insText"><span>T</span><small>Текст</small></button>
+              <button class="tp-rb" id="insRect"><span>▭</span><small>Фигура</small></button>
+              <button class="tp-rb" id="insRound"><span>▢</span><small>Карточка</small></button>
+              <button class="tp-rb" id="insCircle"><span>○</span><small>Круг</small></button>
+              <button class="tp-rb" id="insImg"><span>🖼</span><small>Фото</small></button>
+            </div>
+            <div class="tp-rg-lbl">Элементы</div>
+          </div>
+        </div>
+
+        <div class="tp-rpanel" data-panel="design">
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-swatch" data-slide-bg="#ffffff" style="background:#fff;color:#111;">Light</button>
+              <button class="tp-swatch" data-slide-bg="#0f172a" style="background:#0f172a;color:#fff;">Obsidian</button>
+              <button class="tp-swatch" data-slide-bg="#D24726" style="background:#D24726;color:#fff;">Coral</button>
+              <button class="tp-swatch" data-slide-bg="#2B579A" style="background:#2B579A;color:#fff;">Office Blue</button>
+              <button class="tp-swatch" data-slide-bg="#217346" style="background:#217346;color:#fff;">Emerald</button>
+              <button class="tp-swatch" data-slide-bg="#3b0764" style="background:#3b0764;color:#fff;">Keynote</button>
+            </div>
+            <div class="tp-rg-lbl">Фон слайда</div>
+          </div>
+        </div>
+
+        <div class="tp-rpanel" data-panel="transitions">
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-rb" data-trans="none"><span>⊘</span><small>Нет</small></button>
+              <button class="tp-rb" data-trans="fade"><span>◐</span><small>Fade</small></button>
+              <button class="tp-rb" data-trans="slide"><span>⇢</span><small>Slide</small></button>
+              <button class="tp-rb" data-trans="zoom"><span>⊕</span><small>Zoom</small></button>
+            </div>
+            <div class="tp-rg-lbl">Переход слайда</div>
+          </div>
+        </div>
+
+        <div class="tp-rpanel" data-panel="show">
+          <div class="tp-rg">
+            <div class="tp-rg-row">
+              <button class="tp-rb" id="rbPlayFromStart"><span>▶</span><small>С начала</small></button>
+              <button class="tp-rb" id="rbPlayCurrent"><span>▷</span><small>С текущего</small></button>
+            </div>
+            <div class="tp-rg-lbl">Начать показ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Pane Workspace -->
+    <main class="tp-work">
+      <aside class="tp-slides-rail">
+        <div class="tp-rail-head">
+          <span>Слайды</span>
+          <button id="railAddBtn">+</button>
+        </div>
+        <div class="tp-thumbs" id="slideThumbs"></div>
+      </aside>
+
+      <section class="tp-center">
+        <div class="tp-stage-wrap" id="stageWrap">
+          <div class="tp-stage-scaler" id="stageScaler">
+            <div class="tp-logical-canvas" id="slideStage"></div>
+          </div>
+        </div>
+        <div class="tp-notes-bar">
+          <textarea id="speakerNotes" placeholder="Заметки докладчика…"></textarea>
+        </div>
+      </section>
+
+      <aside class="tp-inspector">
+        <div id="inspFormat" class="tp-ipane active">
+          <h4>Формат элемента</h4>
+          <label>Текст<textarea id="elText" rows="3"></textarea></label>
+          <div class="tp-irow">
+            <label>Размер px<input type="number" id="elSize" value="28" min="10" max="120"></label>
+            <label>Скругление<input type="number" id="elRadius" value="0" min="0" max="99"></label>
+          </div>
+          <div class="tp-irow">
+            <label>Цвет текста<input type="color" id="elColor" value="#ffffff"></label>
+            <label>Заливка<input type="color" id="elFill" value="#e2e8f0"></label>
+          </div>
+          <label class="tp-chk"><input type="checkbox" id="elFillTrans"> Прозрачная заливка</label>
+          <label class="tp-chk"><input type="checkbox" id="elBold"> Жирный шрифт</label>
+          <label>Выравнивание
+            <select id="elAlign">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+          <button class="tp-danger-btn" id="btnDeleteSelected">Удалить элемент</button>
+        </div>
+
+        <div id="inspAnimate" class="tp-ipane">
+          <h4>Переход слайда</h4>
+          <select id="slideTransition">
+            <option value="none">None</option>
+            <option value="fade">Fade / Dissolve</option>
+            <option value="slide">Slide Push</option>
+            <option value="zoom">Zoom Scale</option>
+          </select>
+          <button class="tp-action-btn" id="btnPreviewShow">▶ Предпросмотр показа</button>
+        </div>
+
+        <div id="inspDoc" class="tp-ipane">
+          <h4>Параметры слайда</h4>
+          <label>Соотношение сторон
+            <select id="deckAspect">
+              <option value="16:9">Widescreen (16:9)</option>
+              <option value="4:3">Standard (4:3)</option>
+            </select>
+          </label>
+          <label>Фон слайда<input type="color" id="slideBgPicker" value="#0f172a"></label>
+          <div class="tp-stat-box" id="deckStats"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="tp-status">
+      <span id="tpStatusText">СЛАЙД 1 ИЗ 1</span>
+      <span id="tpStatusRight">1280×720 · TeroPoint · Tecrosoft Office 366</span>
+    </footer>
+
+    <!-- Fullscreen Slideshow Player (proportional scaled canvas!) -->
+    <div class="tp-player hidden" id="slideshowPlayer">
+      <div class="tp-player-fit" id="playerFit">
+        <div class="tp-logical-canvas" id="playerStage"></div>
+      </div>
+      <div class="tp-player-hud">
+        <button id="plPrev">←</button>
+        <span id="plCount">1 / 1</span>
+        <button id="plNext">→</button>
+        <button id="plExit">Esc ✕</button>
+      </div>
+    </div>
+
+    <!-- Start / Template Picker -->
+    <div class="tp-overlay" id="startOverlay">
+      <div class="tp-start-card">
+        <div class="tp-start-head">
+          <div>
+            <h1>TeroPoint</h1>
+            <p>PowerPoint 2013 + Apple Keynote · Tecrosoft Office 366</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="tp-action-btn" id="startOpenBtn">📂 Открыть</button>
+            <button class="tp-action-btn" id="startCancelBtn">Закрыть</button>
+          </div>
+        </div>
+        <div class="tp-tpl-grid" id="tplGrid"></div>
+      </div>
+    </div>
+
+    <!-- Coral Backstage -->
+    <div class="tp-overlay hidden" id="backstage">
+      <div class="tp-bs">
+        <aside class="tp-bs-rail">
+          <button id="bsBack" class="tp-bs-back">←</button>
+          <button id="bsNew">Создать</button>
+          <button id="bsOpen">Открыть</button>
+          <button id="bsSave">Сохранить (.terp)</button>
+          <button id="bsExportPptx">Экспорт .pptx</button>
+          <button id="bsExportPdf">Экспорт .pdf</button>
+          <button id="bsLauncher">⊞ В лаунчер</button>
+        </aside>
+        <div class="tp-bs-main">
+          <h1>TeroPoint — Файл</h1>
+          <p>Сохраняйте презентации в родном формате <b>.terp</b> или экспортируйте в настоящий <b>.pptx</b> (PowerPoint) и <b>.pdf</b>.</p>
+          <div class="tp-bs-cards">
+            <div class="tp-bs-card" id="cardExpPptx"><h3>PowerPoint (.pptx)</h3><p>Настоящий OOXML-файл для PowerPoint &amp; Keynote</p></div>
+            <div class="tp-bs-card" id="cardExpTerp"><h3>TeroPoint (.terp)</h3><p>Полное сохранение со всеми слайдами и заметками</p></div>
+            <div class="tp-bs-card" id="cardExpPdf"><h3>PDF (.pdf)</h3><p>Печатная версия презентации</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-drawer hidden" id="themeDrawer">
+      <div class="td-header"><span>Темы TeOS и Project 366</span><button class="td-close" id="tdCloseBtn">✕</button></div>
+      <div class="td-body" id="tdBody"></div>
+    </div>
+  </div>
+
+  <script src="../shared/themes.js"></script>
+  <script src="templates.js"></script>
+  <script src="teropoint.js"></script>
+</body>
+</html>

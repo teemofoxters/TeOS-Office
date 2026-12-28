@@ -1,0 +1,75 @@
+{
+  "name": "tecrosoft-office-366",
+  "productName": "Tecrosoft Office 366",
+  "version": "1.0.0",
+  "description": "Project 366 (Tecrosoft Office 366) — Unified Suite: Launcher, Terd, TeroPoint & Texcel (Office 2013 + Apple Office + 15 TeOS Themes)",
+  "author": "Teemo Foxters",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg --arm64",
+    "build:suite-mac": "node scripts/build-suite-mac.cjs",
+    "build:linux-arm64": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --linux AppImage --arm64",
+    "build:win": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis --x64",
+    "test:suite": "node test/verify-suite.cjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.tecrosoft.office366",
+    "productName": "Tecrosoft Office 366",
+    "copyright": "Copyright © 2026 Tecrosoft Office 366",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64"]
+        }
+      ],
+      "artifactName": "Tecrosoft-Office-366-${version}-${arch}.${ext}",
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Tecrosoft Office 366 — Project 366",
+      "window": {
+        "width": 560,
+        "height": 380
+      }
+    },
+    "linux": {
+      "category": "Office",
+      "icon": "assets/icon.png",
+      "target": ["AppImage"]
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": ["nsis"]
+    },
+    "fileAssociations": [
+      { "ext": "terd", "name": "Terd Document", "role": "Editor" },
+      { "ext": "docx", "name": "Word Document", "role": "Editor" },
+      { "ext": "terp", "name": "TeroPoint Presentation", "role": "Editor" },
+      { "ext": "pptx", "name": "PowerPoint Presentation", "role": "Editor" },
+      { "ext": "texc", "name": "Texcel Workbook", "role": "Editor" },
+      { "ext": "xlsx", "name": "Excel Workbook", "role": "Editor" },
+      { "ext": "csv", "name": "CSV Table", "role": "Editor" }
+    ]
+  }
+}

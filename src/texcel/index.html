@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texcel — Tecrosoft Office 366</title>
+  <link rel="stylesheet" href="../shared/themes.css">
+  <link rel="stylesheet" href="texcel.css">
+</head>
+<body data-theme="hybrid-light">
+  <div class="tx-shell">
+    <!-- Top Chrome -->
+    <header class="tx-topbar">
+      <div class="tx-tl">
+        <div class="tx-traffic"></div>
+        <button class="tx-pill-icon" id="btnLauncher" title="Project 366 Launcher">⊞</button>
+        <div class="tx-qat">
+          <button class="tx-qat-btn" id="btnSave" title="Save (⌘S)">💾</button>
+          <button class="tx-qat-btn" id="btnOpen" title="Open">📂</button>
+        </div>
+        <input id="wbTitle" class="tx-title-input" value="Таблица" spellcheck="false" />
+        <span id="dirtyDot" class="tx-dirty"></span>
+      </div>
+
+      <!-- Apple Numbers Pill Cluster -->
+      <div class="tx-tc">
+        <div class="tx-pill-cluster">
+          <button class="tx-pill-btn" id="pillAutoSum" title="AutoSum">Σ</button>
+          <button class="tx-pill-btn" id="pillChart" title="Insert Chart">📊</button>
+          <button class="tx-pill-btn" id="pillSortAsc" title="Sort A→Z">A↓</button>
+          <button class="tx-pill-btn" id="pillSortDesc" title="Sort Z→A">Z↑</button>
+          <button class="tx-pill-btn" id="pillCurrency" title="Currency">$</button>
+          <button class="tx-pill-btn" id="pillPercent" title="Percent">%</button>
+          <button class="tx-pill-btn" id="pillAddSheet" title="Add Sheet">+ Лист</button>
+        </div>
+      </div>
+
+      <div class="tx-tr">
+        <button class="tx-pill-icon" id="btnThemes" title="18 TeOS Themes">🎨</button>
+        <button class="tx-pill-btn active-g" id="btnToggleInsp">Format</button>
+      </div>
+    </header>
+
+    <!-- Excel 2013 Emerald Ribbon -->
+    <section class="tx-ribbon">
+      <nav class="tx-tabs">
+        <button class="tx-file-btn" id="btnFile">ФАЙЛ</button>
+        <button class="tx-tab active" data-tab="home">ГЛАВНАЯ</button>
+        <button class="tx-tab" data-tab="formulas">ФОРМУЛЫ</button>
+        <button class="tx-tab" data-tab="data">ДАННЫЕ</button>
+        <button class="tx-tab" data-tab="insert">ВСТАВКА</button>
+      </nav>
+      <div class="tx-ribbon-body">
+        <div class="tx-rpanel active" data-panel="home">
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb" id="rbBold"><b>B</b></button>
+              <button class="tx-rb" id="rbItalic"><i>I</i></button>
+              <button class="tx-rb" id="rbAlignL">⯇</button>
+              <button class="tx-rb" id="rbAlignC">≡</button>
+              <button class="tx-rb" id="rbAlignR">⯈</button>
+            </div>
+            <div class="tx-rg-lbl">Шрифт и выравнивание</div>
+          </div>
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb" id="rbFmtAuto">Auto</button>
+              <button class="tx-rb" id="rbFmtCur">$ Currency</button>
+              <button class="tx-rb" id="rbFmtPct">% Percent</button>
+              <button class="tx-rb" id="rbFmtNum">1,234.00</button>
+            </div>
+            <div class="tx-rg-lbl">Числовой формат</div>
+          </div>
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb" id="rbClearCell">⌫ Очистить</button>
+            </div>
+            <div class="tx-rg-lbl">Ячейки</div>
+          </div>
+        </div>
+        <div class="tx-rpanel" data-panel="formulas">
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb fn" data-fn="SUM">SUM</button>
+              <button class="tx-rb fn" data-fn="AVERAGE">AVERAGE</button>
+              <button class="tx-rb fn" data-fn="MIN">MIN</button>
+              <button class="tx-rb fn" data-fn="MAX">MAX</button>
+              <button class="tx-rb fn" data-fn="COUNT">COUNT</button>
+              <button class="tx-rb fn" data-fn="MEDIAN">MEDIAN</button>
+              <button class="tx-rb fn" data-fn="IF">IF</button>
+              <button class="tx-rb fn" data-fn="ROUND">ROUND</button>
+            </div>
+            <div class="tx-rg-lbl">Библиотека функций</div>
+          </div>
+        </div>
+        <div class="tx-rpanel" data-panel="data">
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb" id="rbSortAsc">A → Z</button>
+              <button class="tx-rb" id="rbSortDesc">Z → A</button>
+              <input type="search" id="filterInput" class="tx-filter" placeholder="Фильтр строк…" />
+            </div>
+            <div class="tx-rg-lbl">Сортировка и фильтр</div>
+          </div>
+        </div>
+        <div class="tx-rpanel" data-panel="insert">
+          <div class="tx-rg">
+            <div class="tx-rg-row">
+              <button class="tx-rb" id="rbChartBar">📊 Столбцы</button>
+              <button class="tx-rb" id="rbChartLine">📈 Линия</button>
+              <button class="tx-rb" id="rbChartPie">◔ Кольцо</button>
+              <button class="tx-rb" id="rbHideChart">✕ Скрыть график</button>
+            </div>
+            <div class="tx-rg-lbl">Диаграммы</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formula Bar -->
+    <div class="tx-formula-bar">
+      <div class="tx-cell-addr" id="cellAddr">A1</div>
+      <div class="tx-fx">ƒx</div>
+      <input type="text" id="formulaInput" class="tx-formula-input" placeholder="Значение или формула (напр. =SUM(B2:B6))" spellcheck="false" />
+    </div>
+
+    <!-- Main Grid + Right Inspector -->
+    <main class="tx-work">
+      <section class="tx-grid-wrap">
+        <div class="tx-grid-scroll" id="gridScroll">
+          <table class="tx-grid" id="sheetGrid"></table>
+        </div>
+        <div class="tx-chart-card hidden" id="chartCard">
+          <div class="tx-cc-head"><span id="chartTitle">Диаграмма</span><button id="closeChartBtn">✕</button></div>
+          <div id="chartSvgWrap"></div>
+        </div>
+      </section>
+
+      <aside class="tx-inspector" id="txInspector">
+        <h4>Ячейка и таблица</h4>
+        <label>Формат данных
+          <select id="inspFmt">
+            <option value="auto">Automatic</option>
+            <option value="number">Number (1,234.00)</option>
+            <option value="currency">Currency ($)</option>
+            <option value="percent">Percent (%)</option>
+            <option value="text">Text</option>
+          </select>
+        </label>
+        <div class="tx-irow">
+          <label>Текст<input type="color" id="inspFg" value="#111827"></label>
+          <label>Заливка<input type="color" id="inspBg" value="#ffffff"></label>
+        </div>
+        <div class="tx-irow">
+          <button class="tx-btn" id="inspBold"><b>B</b> Жирный</button>
+          <button class="tx-btn" id="inspClearBg">Без фона</button>
+        </div>
+        <div class="tx-div"></div>
+        <h4>Вид таблицы</h4>
+        <label class="tx-chk"><input type="checkbox" id="chkZebra" checked> Чередование строк</label>
+        <label class="tx-chk"><input type="checkbox" id="chkHeaderRow" checked> Заголовок строки 1</label>
+        <div class="tx-div"></div>
+        <h4>Экспорт</h4>
+        <button class="tx-btn primary" id="btnQuickXlsx">💾 Excel (.xlsx)</button>
+        <button class="tx-btn" id="btnQuickCsv">📄 CSV (.csv)</button>
+      </aside>
+    </main>
+
+    <!-- Sheet Tabs -->
+    <div class="tx-sheet-bar">
+      <div id="sheetTabs" class="tx-sheet-tabs"></div>
+      <button id="btnBarAddSheet" class="tx-add-sheet">+</button>
+    </div>
+
+    <!-- Emerald Status Bar -->
+    <footer class="tx-status">
+      <span id="txStatusLeft">ГОТОВО</span>
+      <span id="txStatusAgg">COUNT: 0 · SUM: 0 · AVG: 0</span>
+    </footer>
+
+    <!-- Start Overlay -->
+    <div class="tx-overlay" id="startOverlay">
+      <div class="tx-start-card">
+        <div class="tx-start-head">
+          <div>
+            <h1>Texcel</h1>
+            <p>Excel 2013 + Apple Numbers · Живые формулы и .xlsx</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="tx-btn" id="startOpenBtn">📂 Открыть</button>
+            <button class="tx-btn" id="startCloseBtn">Закрыть</button>
+          </div>
+        </div>
+        <div class="tx-tpl-grid" id="tplGrid"></div>
+      </div>
+    </div>
+
+    <!-- Emerald Backstage -->
+    <div class="tx-overlay hidden" id="backstage">
+      <div class="tx-bs">
+        <aside class="tx-bs-rail">
+          <button id="bsBack" class="tx-bs-back">←</button>
+          <button id="bsNew">Создать</button>
+          <button id="bsOpen">Открыть</button>
+          <button id="bsSave">Сохранить (.texc)</button>
+          <button id="bsExpXlsx">Экспорт .xlsx</button>
+          <button id="bsExpCsv">Экспорт .csv</button>
+          <button id="bsExpPdf">Экспорт .pdf</button>
+          <button id="bsLauncher">⊞ В лаунчер</button>
+        </aside>
+        <div class="tx-bs-main">
+          <h1>Texcel — Файл</h1>
+          <p>Поддержка реальных формул (<code>SUM</code>, <code>AVERAGE</code>, <code>IF</code>, <code>MIN</code>, <code>MAX</code>, <code>ROUND</code>, <code>MEDIAN</code>…) и файлов <b>.xlsx</b>, <b>.csv</b>, <b>.texc</b>, <b>.pdf</b>.</p>
+          <div class="tx-bs-cards">
+            <div class="tx-bs-card" id="cardXlsx"><h3>Excel (.xlsx)</h3><p>Настоящая многолистовая книга OOXML</p></div>
+            <div class="tx-bs-card" id="cardCsv"><h3>CSV (.csv)</h3><p>Универсальная таблица UTF-8</p></div>
+            <div class="tx-bs-card" id="cardTexc"><h3>Texcel (.texc)</h3><p>Родной формат со стилями</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared 18-Theme Drawer -->
+    <div class="theme-drawer hidden" id="themeDrawer">
+      <div class="td-header"><span>Темы TeOS и Project 366</span><button class="td-close" id="tdCloseBtn">✕</button></div>
+      <div class="td-body" id="tdBody"></div>
+    </div>
+  </div>
+
+  <script src="../shared/themes.js"></script>
+  <script src="formulas.js"></script>
+  <script src="templates.js"></script>
+  <script src="texcel.js"></script>
+</body>
+</html>

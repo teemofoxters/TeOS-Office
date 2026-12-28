@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecrosoft Office 366 — Project 366</title>
+  <link rel="stylesheet" href="../shared/themes.css">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body data-theme="hybrid-light">
+  <div class="hub-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="hub-rail">
+      <div class="hub-traffic-pad"></div>
+      <div class="hub-brand">
+        <div class="hub-brand-mark" id="hubBrandMark">366</div>
+        <div>
+          <div class="hub-brand-title" id="hubBrandTitle">Office 366</div>
+          <div class="hub-brand-sub" id="hubBrandSub">Tecrosoft · Project 366</div>
+        </div>
+      </div>
+
+      <nav class="hub-nav">
+        <button class="hub-nav-btn active" data-filter="all" id="navHome">⌂ <span id="lblHome">Главная</span></button>
+        <button class="hub-nav-btn" data-launch="terd"><i class="dot blue"></i> <span id="lblTerd">Terd (Word)</span></button>
+        <button class="hub-nav-btn" data-launch="teropoint"><i class="dot coral"></i> <span id="lblTeroPoint">TeroPoint (PowerPoint)</span></button>
+        <button class="hub-nav-btn" data-launch="texcel"><i class="dot green"></i> <span id="lblTexcel">Texcel (Excel)</span></button>
+        <div class="hub-nav-sep"></div>
+        <button class="hub-nav-btn" data-filter="recents" id="navRecents">◷ <span id="lblRecents">Недавние</span></button>
+      </nav>
+
+      <div class="hub-rail-footer">
+        <button class="hub-footer-btn" id="btnOpenAny">📂 <span id="lblOpenAny">Открыть файл…</span></button>
+        <button class="hub-footer-btn" id="btnHubThemes">🎨 <span id="lblThemes">18 тем TeOS</span></button>
+        <select id="hubLang" class="hub-lang-select">
+          <option value="ru">Русский (RU)</option>
+          <option value="en">English (EN)</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Suite Hub -->
+    <main class="hub-main">
+      <header class="hub-topbar">
+        <div>
+          <h1 id="hubWelcome">Добро пожаловать в Project 366</h1>
+          <p id="hubTagline">Office 2013 + Apple Office · Terd, TeroPoint &amp; Texcel</p>
+        </div>
+        <div class="hub-topbar-actions">
+          <input type="search" id="hubSearch" class="hub-search" placeholder="Поиск недавних…" />
+          <button class="hub-pill-btn" id="btnTopThemes" title="18 TeOS Themes">🎨</button>
+        </div>
+      </header>
+
+      <!-- 3-App Suite Hero Cards -->
+      <section class="apps-row">
+        <article class="app-card terd" data-launch="terd">
+          <div class="app-card-top">
+            <div class="app-tile blue" id="tileTerd">T</div>
+            <span class="app-ext">.terd · .docx · .pdf</span>
+          </div>
+          <h2 id="cardTerdName">Terd</h2>
+          <p id="cardTerdDesc">Текстовый процессор · Word 2013 + Pages</p>
+          <div class="app-card-actions">
+            <button class="ac-btn primary" data-launch="terd" data-tpl="blank" id="btnNewTerd">+ Новый документ</button>
+            <button class="ac-btn" data-launch="terd" id="btnBrowseTerd">Шаблоны</button>
+          </div>
+        </article>
+
+        <article class="app-card teropoint" data-launch="teropoint">
+          <div class="app-card-top">
+            <div class="app-tile coral" id="tilePoint">P</div>
+            <span class="app-ext">.terp · .pptx · .pdf</span>
+          </div>
+          <h2 id="cardPointName">TeroPoint</h2>
+          <p id="cardPointDesc">Презентации · PowerPoint 2013 + Keynote</p>
+          <div class="app-card-actions">
+            <button class="ac-btn primary" data-launch="teropoint" data-tpl="keynote-obsidian" id="btnNewPoint">+ Новая презентация</button>
+            <button class="ac-btn" data-launch="teropoint" id="btnBrowsePoint">Шаблоны</button>
+          </div>
+        </article>
+
+        <article class="app-card texcel" data-launch="texcel">
+          <div class="app-card-top">
+            <div class="app-tile green" id="tileExcel">X</div>
+            <span class="app-ext">.texc · .xlsx · .csv</span>
+          </div>
+          <h2 id="cardExcelName">Texcel</h2>
+          <p id="cardExcelDesc">Таблицы и формулы · Excel 2013 + Numbers</p>
+          <div class="app-card-actions">
+            <button class="ac-btn primary" data-launch="texcel" data-tpl="blank" id="btnNewExcel">+ Новая таблица</button>
+            <button class="ac-btn" data-launch="texcel" id="btnBrowseExcel">Шаблоны</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quick Start Cross-App Templates -->
+      <section class="hub-section" id="quickStartSection">
+        <h3 id="lblQuickStart">Быстрый старт</h3>
+        <div class="quick-grid">
+          <button class="quick-card" data-launch="terd" data-tpl="facet">
+            <div class="qc-badge blue">T</div>
+            <div><b>Facet Design</b><small>Terd · Office 2013</small></div>
+          </button>
+          <button class="quick-card" data-launch="terd" data-tpl="cv-modern">
+            <div class="qc-badge blue">T</div>
+            <div><b>Modern CV</b><small>Terd · Resume</small></div>
+          </button>
+          <button class="quick-card" data-launch="teropoint" data-tpl="keynote-obsidian">
+            <div class="qc-badge coral">P</div>
+            <div><b>Keynote Pitch</b><small>TeroPoint · 16:9</small></div>
+          </button>
+          <button class="quick-card" data-launch="teropoint" data-tpl="tecrosoft-366">
+            <div class="qc-badge coral">P</div>
+            <div><b>Office 366 Deck</b><small>TeroPoint · 4 slides</small></div>
+          </button>
+          <button class="quick-card" data-launch="texcel" data-tpl="budget">
+            <div class="qc-badge green">X</div>
+            <div><b>Monthly Budget</b><small>Texcel · Formulas</small></div>
+          </button>
+          <button class="quick-card" data-launch="texcel" data-tpl="sales">
+            <div class="qc-badge green">X</div>
+            <div><b>Sales Tracker</b><small>Texcel · Dashboard</small></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Unified Recent Files -->
+      <section class="hub-section">
+        <h3 id="lblRecentFiles">Недавние файлы</h3>
+        <div class="recents-list" id="hubRecents"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared 18-Theme Picker Drawer -->
+  <div class="theme-drawer hidden" id="themeDrawer">
+    <div class="td-header">
+      <span id="tdTitle">Темы TeOS и Project 366</span>
+      <button class="td-close" id="tdCloseBtn">✕</button>
+    </div>
+    <div class="td-body" id="tdBody"></div>
+  </div>
+
+  <script src="../shared/themes.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>
